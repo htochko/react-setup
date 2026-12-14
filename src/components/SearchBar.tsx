@@ -1,9 +1,11 @@
 // src/components/SearchBar.tsx
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ChangeEvent, type KeyboardEvent } from 'react';
 import { searchCities, type GeocodingResult } from '../services/geocoding';
+import type { SelectedLocation } from '../types/location';
 
 interface SearchBarProps {
   onSelectLocation: (location: SelectedLocation) => void;
+  onClearLocation?: () => void;
   placeholder?: string;
 }
 
@@ -11,12 +13,16 @@ function formatLocationLabel(item: GeocodingResult): string {
   return [item.name, item.admin1, item.country_code].filter(Boolean).join(', ');
 }
 
-function useCitySearch(query: string) {
+function useCitySearch(query: string, skipNextQuery: boolean) {
   const [options, setOptions] = useState<GeocodingResult[]>([]);
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
+    if (skipNextQuery) {
+      return;
+    }
+
     const trimmed = query.trim();
     if (trimmed.length < 2) {
       return;
@@ -41,17 +47,29 @@ function useCitySearch(query: string) {
     return () => {
       cancelled = true;
     };
-  }, [query]);
+  }, [query, skipNextQuery]);
 
   return { options, setOptions, isOpen, setIsOpen, isLoading };
 }
 
-export function SearchBar({ onSelectLocation, placeholder = 'Search city...' }: SearchBarProps) {
+export function SearchBar({
+  onSelectLocation,
+  onClearLocation,
+  placeholder = 'Search city...',
+}: SearchBarProps) {
   const [query, setQuery] = useState('');
-  const { options, setOptions, isOpen, setIsOpen, isLoading } = useCitySearch(query);
+  const [selectedLabel, setSelectedLabel] = useState('');
+  const [skipNextSearch, setSkipNextSearch] = useState(false);
+  const { options, setOptions, isOpen, setIsOpen, isLoading } = useCitySearch(
+    query,
+    skipNextSearch,
+  );
 
-  const handleSelect = (item: GeocodingResult) => {
-    setQuery(formatLocationLabel(item));
+  const applySelection = (item: GeocodingResult): void => {
+    const label = formatLocationLabel(item);
+    setSkipNextSearch(true);
+    setQuery(label);
+    setSelectedLabel(label);
     setIsOpen(false);
     setOptions([]);
     onSelectLocation({
@@ -62,18 +80,32 @@ export function SearchBar({ onSelectLocation, placeholder = 'Search city...' }: 
     });
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const nextValue = e.target.value;
+  const handleInputChange = (event: ChangeEvent<HTMLInputElement>): void => {
+    const nextValue = event.target.value;
+    setSkipNextSearch(false);
     setQuery(nextValue);
+
+    const matched = options.find((item) => formatLocationLabel(item) === nextValue);
+    if (matched) {
+      applySelection(matched);
+      return;
+    }
 
     if (nextValue.trim().length < 2) {
       setOptions([]);
       setIsOpen(false);
-      return;
     }
 
-    const matched = options.find((item) => formatLocationLabel(item) === nextValue);
-    if (matched) handleSelect(matched);
+    if (selectedLabel && nextValue !== selectedLabel) {
+      setSelectedLabel('');
+      onClearLocation?.();
+    }
+  };
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>): void => {
+    if (event.key === 'Escape') {
+      setIsOpen(false);
+    }
   };
 
   return (
@@ -88,9 +120,7 @@ export function SearchBar({ onSelectLocation, placeholder = 'Search city...' }: 
         onFocus={() => {
           if (options.length > 0) setIsOpen(true);
         }}
-        onKeyDown={(e) => {
-          if (e.key === 'Escape') setIsOpen(false);
-        }}
+        onKeyDown={handleKeyDown}
       />
       {isLoading && <div aria-live="polite">Searching cities...</div>}
       {isOpen && options.length > 0 && (

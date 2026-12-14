@@ -28,3 +28,24 @@
 - Why rendering a plain object directly as a React child throws a runtime error (`Objects are not valid as a React child`) and how to render primitives/fields safely.
 - How `useReducer` coordinates interdependent UI state (`city`, `units`, `status`, `weather`) compared to scattered `useState` calls.
 - Why `import type` matters when importing interfaces/types across modules in Vite/TypeScript setups.
+
+## Feature 3: Current Weather Fetch, Loading State & Error Handling
+
+### What Was Done
+
+- Created `src/services/weather.ts` with `fetchCurrentWeather` targeting Open-Meteo's forecast endpoint (`https://api.open-meteo.com/v1/forecast`), supporting `AbortSignal` and unit query parameters (`temperature_unit=fahrenheit`, `wind_speed_unit=mph` for `imperial`).
+- Extended `DashboardState` and `DashboardAction` in `src/types/workflow.ts` with `error: string | null` and `{ type: "CLEAR_CITY" }` to manage the full fetch lifecycle in `dashboardReducer`.
+- Connected `App.tsx` to `fetchCurrentWeather` with `useRef<AbortController | null>`, cancelling stale/unmounted requests, displaying a loading state while fetching, rendering human-readable error messages without polluting the console, and automatically re-fetching when units change on an already loaded city.
+
+### Key Decisions & Rationale
+
+- **Separate geocoding and weather services without a premature `src/api/` layer:** Open-Meteo uses distinct hosts for geocoding (`geocoding-api.open-meteo.com`) and forecasts (`api.open-meteo.com`). Keeping `fetchCurrentWeather` directly in `src/services/weather.ts` avoids unnecessary boilerplate while keeping transport/domain logic decoupled from React components.
+- **Store `error` inside `DashboardState` and use payload-free `{ type: "CLEAR_CITY" }`:** Centralizing `status`, `weather`, and `error` inside `dashboardReducer` guarantees that starting a new search, selecting/clearing a city, or failing a fetch always resets stale error/weather state atomically.
+- **Cancel in-flight requests with `AbortController`:** Aborting outdated fetches on city change, rapid re-submits, or unmount prevents race conditions and avoids treating intentional cancellations as user-facing errors.
+
+### Concepts Explained by AI
+
+- How Open-Meteo handles unit systems via dedicated query parameters (`temperature_unit`, `wind_speed_unit`) on `api.open-meteo.com/v1/forecast` rather than a single `units` flag.
+- When to defer creating a separate `src/api/` wrapper until multiple endpoints share cross-cutting transport logic.
+- Managing request cancellation with `AbortController` + `useRef` in React so `AbortError` does not trigger error UI or noisy console logs.
+- Designing discriminated union actions in `useReducer` (`{ type: "CLEAR_CITY" }` without redundant `city: null` payloads).
