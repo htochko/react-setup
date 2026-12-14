@@ -1,9 +1,6 @@
 // src/components/UnitsSelect.tsx
 import type { ChangeEvent } from 'react';
-
-export const UOM_METRIC = 'metric';
-export const UOM_IMPERIAL = 'imperial';
-export type Unit = typeof UOM_METRIC | typeof UOM_IMPERIAL;
+import { type Unit, UOM_METRIC, UOM_IMPERIAL } from '../types/UOM';
 
 interface UnitsSelectProps {
   value: Unit;

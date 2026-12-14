@@ -1,7 +1,8 @@
 // src/App.tsx
 import { useEffect, useReducer, useRef } from 'react';
 import { SearchBar } from './components/SearchBar';
-import { UOM_METRIC, UnitsSelect, type Unit } from './components/UnitsSelect';
+import { UnitsSelect } from './components/UnitsSelect';
+import { UOM_METRIC, type Unit } from './types/UOM';
 import { WeatherCard } from './components/WeatherCard';
 import { fetchCurrentWeather } from './services/weather';
 import type { SelectedLocation, WeatherData } from './types/location';

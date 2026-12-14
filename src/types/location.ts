@@ -1,3 +1,4 @@
+// src/types/location.ts
 export interface WeatherData {
   tempC: number;
   code: number;
@@ -9,4 +10,10 @@ export interface SelectedLocation {
   name: string;
   latitude: number;
   longitude: number;
+}
+
+export interface SavedLocation extends SelectedLocation {
+  weather?: WeatherData;
+  //status: Status; // per-item fetch lifecycle
+  //error?: string;
 }
