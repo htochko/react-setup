@@ -1,1 +1,30 @@
 # Decision log — Weather Dashboard (Task 1)
+
+## Feature 1 — State management for saved locations and per-item fetch lifecycle
+
+- **Did:** Verified project tooling (`pnpm lint` / `pnpm format`), reviewed semantic element structure for `SearchBar` options, and modeled the search vs. saved-locations state flow (`searchQuery`, `optionsMode`, `selectedLocation`).
+- **Options considered:** `useState` vs. `useReducer` for `SavedLocation[]` and its `idle → loading → success/error` lifecycle, weighing transition consistency, isolated unit testability, and boilerplate against `docs/hooks.md` (_Basic Hooks_ and _Advanced Hooks_).
+- **Decision & justification:** Chose `useReducer` — for the sake to put SavedLocation[] hanling and sync weather data in a single transaction (alongside wanting hands-on practice with `useReducer`).
+- **Concepts explained:** Why `useReducer` is about centralizing state transitions and testing pure updates rather than avoiding extra renders (which React already batches); separating raw input text from confirmed selection (`selectedLocation`) and option source (`search` vs. `saved`).
+- **TODO:** Implement Feature 2 layout, controlled search input, and units selector, then build saved locations + `useLocalStorage` + `useEffect` fetching.
+
+## Feature 2: Layout, Search Controls, Units Selector & Weather Status Flow
+
+### What Was Done
+
+- Aligned `App`, `SearchBar`, `UnitsSelect`, and `WeatherCard` around `useReducer` (`DashboardState` and `DashboardAction`) and shared types (`SelectedLocation`, `WeatherData`).
+- Added controlled city search input handling, unit selection (`metric` / `imperial`), and a `Search` action trigger in the search controls area.
+- Structured `WeatherCard` to render distinct states (`idle`, `loading`, `error`, and `ready`/data) and fixed JSX/lint/type issues (including `import type` and non-mutating array sorting).
+
+### Key Decisions & Rationale
+
+- **Keep `weather` separate from `SelectedLocation`:** `SelectedLocation` represents a geographic place (`id`, `name`, `latitude`, `longitude`), while `weather` depends on query time and selected `units`. Keeping them separate avoids mutating or rebuilding location objects when units change or a new lookup runs.
+- **Centralize dashboard transitions in `useReducer`:** Grouping `city`, `units`, `status`, and `weather` under `dashboardReducer` makes state resets (such as clearing stale weather when picking a new city) explicit and predictable.
+- **Use `import type` for TypeScript types/interfaces:** Interfaces and type aliases are erased at runtime, so explicit `import type` avoids runtime module import errors and satisfies strict lint/bundler rules.
+
+### Concepts Explained by AI
+
+- Why `switch` statements cannot be placed directly inside JSX `{...}` blocks (JSX expects expressions, not statements) and how to extract render helpers or status maps.
+- Why rendering a plain object directly as a React child throws a runtime error (`Objects are not valid as a React child`) and how to render primitives/fields safely.
+- How `useReducer` coordinates interdependent UI state (`city`, `units`, `status`, `weather`) compared to scattered `useState` calls.
+- Why `import type` matters when importing interfaces/types across modules in Vite/TypeScript setups.
