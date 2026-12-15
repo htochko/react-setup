@@ -63,7 +63,10 @@ export async function searchCities(
   const results = data.results ?? [];
 
   // Keep populated place feature codes and sort larger cities first
-  return results
-    .filter((item) => item.feature_code && POPULATED_PLACE_CODES.has(item.feature_code))
-    .toSorted((a, b) => (b.population ?? 0) - (a.population ?? 0));
+  const filtered = results.filter(
+    (item) => item.feature_code && POPULATED_PLACE_CODES.has(item.feature_code),
+  );
+  return [...filtered].sort(
+    (a: GeocodingResult, b: GeocodingResult) => (b.population ?? 0) - (a.population ?? 0),
+  );
 }
