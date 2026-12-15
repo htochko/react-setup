@@ -38,7 +38,7 @@ export async function fetchCurrentWeather(
   const code = payload.current?.weather_code;
 
   if (typeof temperature !== 'number' || typeof code !== 'number') {
-    throw new Error('Incomplete weather data received.');
+    throw new TypeError('Incomplete weather data received.');
   }
 
   return {
