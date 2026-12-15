@@ -1,5 +1,5 @@
 // src/App.tsx
-import { useEffect, useReducer, useRef } from 'react';
+import { useEffect, useReducer, useRef, useState } from 'react';
 import { SearchBar } from './components/SearchBar';
 import { UnitsSelect } from './components/UnitsSelect';
 import { UOM_METRIC, type Unit } from './types/UOM';
@@ -7,6 +7,15 @@ import { WeatherCard } from './components/WeatherCard';
 import { fetchCurrentWeather } from './services/weather';
 import type { SelectedLocation, WeatherData } from './types/location';
 import type { DashboardAction, DashboardState } from './types/workflow';
+import {
+  isLocationSaved,
+  loadSavedLocations,
+  persistSavedLocations,
+} from './services/savedLocationsStorage';
+import { getSavedLocationKey, savedLocationsReducer } from './state/savedLocationsReducer';
+import { refetchSavedLocation, removeSavedLocation } from './handlers/savedLocationActions';
+import type { SavedLocation } from './types/savedLocation';
+import { isToday } from './utils/dateFormat';
 
 const initialState: DashboardState = {
   city: null,
@@ -42,7 +51,7 @@ function dashboardReducer(state: DashboardState, action: DashboardAction): Dashb
     case 'FETCH_SUCCESS':
       return {
         ...state,
-        status: 'ready',
+        status: 'success',
         weather: action.weather,
         error: null,
       };
@@ -61,6 +70,19 @@ function dashboardReducer(state: DashboardState, action: DashboardAction): Dashb
 export function App() {
   const [state, dispatch] = useReducer(dashboardReducer, initialState);
   const abortControllerRef = useRef<AbortController | null>(null);
+  const [savedLocations, dispatchSaved] = useReducer(savedLocationsReducer, [], () =>
+    loadSavedLocations(),
+  );
+  const [savedOptionsOpen, setSavedOptionsOpen] = useState(false);
+
+  // Sync savedLocations changes to localStorage
+  useEffect(() => {
+    try {
+      persistSavedLocations(savedLocations);
+    } catch {
+      // Keep console clean if storage write fails
+    }
+  }, [savedLocations]);
 
   useEffect(() => {
     // Cancel any in-flight request when unmounting
@@ -68,6 +90,14 @@ export function App() {
       abortControllerRef.current?.abort();
     };
   }, []);
+
+  const handleOpenSavedDataset = (): void => {
+    if (savedLocations.length === 0) {
+      setSavedOptionsOpen(false);
+      return;
+    }
+    setSavedOptionsOpen((prev) => !prev);
+  };
 
   const runWeatherFetch = async (city: SelectedLocation, units: Unit): Promise<void> => {
     abortControllerRef.current?.abort();
@@ -89,6 +119,20 @@ export function App() {
       }
 
       dispatch({ type: 'FETCH_SUCCESS', weather: result });
+
+      // Update cached weather if this city + units pair exists in savedLocations
+      if (isLocationSaved(savedLocations, { ...city, ...{ units: state.units } })) {
+        dispatchSaved({
+          type: 'REFETCH_SUCCESS',
+          id: city.id,
+          units,
+          weather: {
+            tempC: result.tempC,
+            code: result.code,
+            fetchedAt: result.fetchedAt ?? Date.now(),
+          },
+        });
+      }
     } catch (error: unknown) {
       if (controller.signal.aborted) {
         return;
@@ -116,7 +160,7 @@ export function App() {
     dispatch({ type: 'CHANGE_UNITS', units: nextUnits });
 
     // Re-fetch automatically only when a city is selected and weather was already loaded
-    if (state.city && state.status === 'ready') {
+    if (state.city && state.status === 'success') {
       void runWeatherFetch(state.city, nextUnits);
     }
   };
@@ -129,12 +173,85 @@ export function App() {
     void runWeatherFetch(state.city, state.units);
   };
 
+  const handleAddSavedLocation = (): void => {
+    if (
+      !state.city ||
+      isLocationSaved(savedLocations, { ...state.city, ...{ units: state.units } })
+    ) {
+      return;
+    }
+
+    dispatchSaved({
+      type: 'ADD',
+      location: {
+        id: state.city.id,
+        name: state.city.name,
+        latitude: state.city.latitude,
+        longitude: state.city.longitude,
+        units: state.units,
+        weather: state.weather
+          ? {
+              tempC: state.weather.tempC,
+              code: state.weather.code,
+              fetchedAt: state.weather.fetchedAt ?? Date.now(),
+            }
+          : undefined,
+      },
+    });
+  };
+
+  const handleSelectSavedLocation = (item: SavedLocation): void => {
+    abortControllerRef.current?.abort();
+    setSavedOptionsOpen(false);
+
+    const selectedCity: SelectedLocation = {
+      id: item.id,
+      name: item.name,
+      latitude: item.latitude,
+      longitude: item.longitude,
+    };
+
+    dispatch({ type: 'SELECT_CITY', city: selectedCity });
+    dispatch({ type: 'CHANGE_UNITS', units: item.units });
+
+    if (item.weather && isToday(item.weather.fetchedAt)) {
+      dispatch({
+        type: 'FETCH_SUCCESS',
+        weather: {
+          ...item.weather,
+          temperature: item.weather.tempC,
+          weatherCode: item.weather.code,
+        } as WeatherData,
+      });
+      return;
+    }
+
+    void runWeatherFetch(selectedCity, item.units);
+  };
+
+  const canSaveCurrentCity =
+    state.status === 'success' &&
+    state.city !== null &&
+    !isLocationSaved(savedLocations, { ...state.city, ...{ units: state.units } });
+
   return (
     <main>
       <h1>Weather Dashboard</h1>
       <section aria-label="Search controls">
-        <SearchBar onSelectLocation={handleSelectCity} onClearLocation={handleClearCity} />
+        <SearchBar
+          selectedCityName={state.city?.name}
+          onSelectLocation={handleSelectCity}
+          onClearLocation={handleClearCity}
+        />
         <UnitsSelect value={state.units} onChange={handleUnitsChange} />
+        <button
+          type="button"
+          onClick={handleOpenSavedDataset}
+          title="Saved locations"
+          disabled={savedLocations.length === 0}
+        >
+          {` ♥ `}
+        </button>
         <button
           type="button"
           onClick={handleSearch}
@@ -142,7 +259,19 @@ export function App() {
         >
           Search
         </button>
+        {savedOptionsOpen && savedLocations.length > 0 && (
+          <ul className="saved-dataset-options">
+            {savedLocations.map((item) => (
+              <li key={getSavedLocationKey(item.id, item.units)}>
+                <button type="button" onClick={() => handleSelectSavedLocation(item)}>
+                  {item.name} ({item.units})
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
+
       <section aria-label="Weather results">
         <h2>Weather</h2>
         <WeatherCard
@@ -150,8 +279,46 @@ export function App() {
           data={state.weather}
           units={state.units}
           errorMessage={state.error ?? undefined}
-        />
+        >
+          {canSaveCurrentCity && (
+            <button
+              type="button"
+              onClick={handleAddSavedLocation}
+              title="add to saved locations"
+              aria-label="add to saved locations"
+            >
+              ♥ Add to saved locations
+            </button>
+          )}
+        </WeatherCard>
       </section>
+
+      {savedLocations.length > 0 && (
+        <section aria-label="Saved locations">
+          <h2>Saved Locations</h2>
+          <ul>
+            {savedLocations.map((item) => (
+              <li key={getSavedLocationKey(item.id, item.units)}>
+                <span>
+                  {item.name} ({item.units}) — {item.status}
+                  {item.weather ? `: ${item.weather.tempC}°` : ''}
+                  {item.error ? ` (${item.error})` : ''}
+                </span>
+                <button
+                  type="button"
+                  disabled={item.status === 'loading'}
+                  onClick={() => void refetchSavedLocation(dispatchSaved, item)}
+                >
+                  {item.status === 'loading' ? 'Refreshing...' : 'Refetch'}
+                </button>
+                <button type="button" onClick={() => removeSavedLocation(dispatchSaved, item)}>
+                  Remove
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
   );
 }

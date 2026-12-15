@@ -7,6 +7,7 @@ interface SearchBarProps {
   onSelectLocation: (location: SelectedLocation) => void;
   onClearLocation?: () => void;
   placeholder?: string;
+  selectedCityName?: string;
 }
 
 function formatLocationLabel(item: GeocodingResult): string {
@@ -56,6 +57,7 @@ export function SearchBar({
   onSelectLocation,
   onClearLocation,
   placeholder = 'Search city...',
+  selectedCityName,
 }: SearchBarProps) {
   const [query, setQuery] = useState('');
   const [selectedLabel, setSelectedLabel] = useState('');
@@ -64,6 +66,19 @@ export function SearchBar({
     query,
     skipNextSearch,
   );
+
+  useEffect(() => {
+    if (!selectedCityName) {
+      return;
+    }
+
+    // Avoid triggering geocoding lookup when synced from an externally selected location
+    setSkipNextSearch(true);
+    setQuery(selectedCityName);
+    setSelectedLabel(selectedCityName);
+    setIsOpen(false);
+    setOptions([]);
+  }, [selectedCityName, setIsOpen, setOptions]);
 
   const applySelection = (item: GeocodingResult): void => {
     const label = formatLocationLabel(item);

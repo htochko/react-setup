@@ -1,11 +1,11 @@
 // src/types/workflow.ts
-import type { Unit } from '../components/UnitsSelect';
+import type { Unit } from '../types/UOM';
 import type { SelectedLocation, WeatherData } from './location';
 
 export interface DashboardState {
   city: SelectedLocation | null;
   units: Unit;
-  status: 'idle' | 'loading' | 'ready' | 'error';
+  status: 'idle' | 'loading' | 'success' | 'error';
   weather: WeatherData | null;
   error: string | null;
 }

@@ -1,5 +1,5 @@
 // src/services/weather.ts
-import type { Unit } from '../components/UnitsSelect';
+import type { Unit } from '../types/UOM';
 import type { WeatherData } from '../types/location';
 
 const FORECAST_ENDPOINT = 'https://api.open-meteo.com/v1/forecast';

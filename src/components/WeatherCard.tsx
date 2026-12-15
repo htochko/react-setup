@@ -1,13 +1,16 @@
 // src/components/WeatherCard.tsx
-import type { Unit } from './UnitsSelect';
+import type { Unit } from './../types/UOM';
 import type { WeatherData } from '../types/location';
 import type { DashboardState } from '../types/workflow';
+import type { ReactNode } from 'react';
+import { formatFetchedAt } from '../utils/dateFormat';
 
 interface WeatherCardProps {
   status: DashboardState['status'];
   data: WeatherData | null;
   units: Unit;
   errorMessage?: string;
+  children?: ReactNode;
 }
 
 export function WeatherCard({
@@ -15,6 +18,7 @@ export function WeatherCard({
   data,
   units,
   errorMessage = 'Failed to load weather data.',
+  children,
 }: WeatherCardProps) {
   // Render distinct UI states for the weather lookup lifecycle
   if (status === 'idle') {
@@ -36,11 +40,12 @@ export function WeatherCard({
   return (
     <article>
       <h3>
-        Code {data.code} · fetched at {data.fetchedAt}
+        Code {data.code} · fetched at {formatFetchedAt(data.fetchedAt)}
       </h3>
       <p>
         Temperature: {data.tempC} ({units})
       </p>
+      {children}
     </article>
   );
 }
