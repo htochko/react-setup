@@ -72,3 +72,8 @@
 
 - **Did:** new Custom hooks added overall application, WeatherCard and SavedLocationsList components are wrapped with own Boundary
 - **TODO:** Hide test buttons under test mode, apply styling, cover funstions with tests
+
+### Feature 8: Unit tests
+
+- **Did:** most components, hooks, services are covered with tests now
+- **TODO:** Hide test buttons under test mode, apply styling, cover App.tsx with more funstions with tests
