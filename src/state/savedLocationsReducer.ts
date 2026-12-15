@@ -1,11 +1,14 @@
 // src/state/savedLocationsReducer.ts
-import type { SavedLocation, SavedLocationsAction } from '../types/savedLocation';
+import type { SavedLocation, SavedLocationsAction
+    
+} from '../types/savedLocation';
 import type { Unit } from '../types/UOM';
 
 export function getSavedLocationKey(id: string, units: Unit): string {
   return `${id}:${units}`;
 }
 
+// Pure reducer managing saved locations and per-item fetch lifecycle
 export function savedLocationsReducer(
   state: SavedLocation[],
   action: SavedLocationsAction,
@@ -16,19 +19,25 @@ export function savedLocationsReducer(
 
     case 'ADD': {
       const targetKey = getSavedLocationKey(action.location.id, action.location.units);
-      const exists = state.some((item) => getSavedLocationKey(item.id, item.units) === targetKey);
-      if (exists) return state;
+      const exists = state.some(
+        (item) => getSavedLocationKey(item.id, item.units) === targetKey,
+      );
+      if (exists) {
+        return state;
+      }
 
       const newItem: SavedLocation = {
         ...action.location,
-        status: action.location.weather ? 'ready' : 'idle',
+        status: action.location.weather ? 'success' : 'idle',
       };
       return [...state, newItem];
     }
 
     case 'REMOVE': {
       const targetKey = getSavedLocationKey(action.id, action.units);
-      return state.filter((item) => getSavedLocationKey(item.id, item.units) !== targetKey);
+      return state.filter(
+        (item) => getSavedLocationKey(item.id, item.units) !== targetKey,
+      );
     }
 
     case 'REFETCH_START': {
@@ -46,7 +55,7 @@ export function savedLocationsReducer(
         getSavedLocationKey(item.id, item.units) === targetKey
           ? {
               ...item,
-              status: 'ready',
+              status: 'success',
               weather: action.weather,
               error: undefined,
             }

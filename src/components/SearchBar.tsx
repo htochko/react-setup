@@ -1,5 +1,5 @@
 // src/components/SearchBar.tsx
-import { useEffect, useState, type ChangeEvent, type KeyboardEvent } from 'react';
+import { useState, type ChangeEvent, type KeyboardEvent } from 'react';
 import { searchCities, type GeocodingResult } from '../services/geocoding';
 import type { SelectedLocation } from '../types/location';
 
@@ -14,76 +14,39 @@ function formatLocationLabel(item: GeocodingResult): string {
   return [item.name, item.admin1, item.country_code].filter(Boolean).join(', ');
 }
 
-function useCitySearch(query: string, skipNextQuery: boolean) {
-  const [options, setOptions] = useState<GeocodingResult[]>([]);
-  const [isOpen, setIsOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-
-  useEffect(() => {
-    if (skipNextQuery) {
-      return;
-    }
-
-    const trimmed = query.trim();
-    if (trimmed.length < 2) {
-      return;
-    }
-
-    let cancelled = false;
-    Promise.resolve().then(() => {
-      if (!cancelled) setIsLoading(true);
-    });
-
-    searchCities(trimmed)
-      .then((results) => {
-        if (!cancelled) {
-          setOptions(results);
-          setIsOpen(results.length > 0);
-        }
-      })
-      .finally(() => {
-        if (!cancelled) setIsLoading(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [query, skipNextQuery]);
-
-  return { options, setOptions, isOpen, setIsOpen, isLoading };
-}
-
 export function SearchBar({
   onSelectLocation,
   onClearLocation,
   placeholder = 'Search city...',
   selectedCityName,
 }: SearchBarProps) {
-  const [query, setQuery] = useState('');
+  const [draftQuery, setDraftQuery] = useState<string | null>(null);
   const [selectedLabel, setSelectedLabel] = useState('');
   const [skipNextSearch, setSkipNextSearch] = useState(false);
-  const { options, setOptions, isOpen, setIsOpen, isLoading } = useCitySearch(
-    query,
-    skipNextSearch,
-  );
+  const [options, setOptions] = useState<GeocodingResult[]>([]);
+  const [isOpen, setIsOpen] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
-  useEffect(() => {
-    if (!selectedCityName) {
-      return;
-    }
+  // Use external selection unless the user has typed a custom value
+  const query = draftQuery ?? selectedCityName ?? '';
+  const effectiveLabel = selectedLabel || selectedCityName || '';
 
-    // Avoid triggering geocoding lookup when synced from an externally selected location
-    setSkipNextSearch(true);
-    setQuery(selectedCityName);
-    setSelectedLabel(selectedCityName);
-    setIsOpen(false);
-    setOptions([]);
-  }, [selectedCityName, setIsOpen, setOptions]);
+  const runSearch = (trimmed: string): void => {
+    setIsLoading(true);
+    searchCities(trimmed)
+      .then((results) => {
+        setOptions(results);
+        setIsOpen(results.length > 0);
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+  };
 
   const applySelection = (item: GeocodingResult): void => {
     const label = formatLocationLabel(item);
     setSkipNextSearch(true);
-    setQuery(label);
+    setDraftQuery(label);
     setSelectedLabel(label);
     setIsOpen(false);
     setOptions([]);
@@ -97,8 +60,8 @@ export function SearchBar({
 
   const handleInputChange = (event: ChangeEvent<HTMLInputElement>): void => {
     const nextValue = event.target.value;
+    setDraftQuery(nextValue);
     setSkipNextSearch(false);
-    setQuery(nextValue);
 
     const matched = options.find((item) => formatLocationLabel(item) === nextValue);
     if (matched) {
@@ -106,12 +69,15 @@ export function SearchBar({
       return;
     }
 
-    if (nextValue.trim().length < 2) {
+    const trimmed = nextValue.trim();
+    if (trimmed.length < 2) {
       setOptions([]);
       setIsOpen(false);
+    } else if (!skipNextSearch) {
+      runSearch(trimmed);
     }
 
-    if (selectedLabel && nextValue !== selectedLabel) {
+    if (effectiveLabel && nextValue !== effectiveLabel) {
       setSelectedLabel('');
       onClearLocation?.();
     }

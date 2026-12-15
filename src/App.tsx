@@ -121,7 +121,7 @@ export function App() {
       dispatch({ type: 'FETCH_SUCCESS', weather: result });
 
       // Update cached weather if this city + units pair exists in savedLocations
-      if (isLocationSaved(savedLocations, { ...city, ...{ units: state.units } })) {
+      if (isLocationSaved(savedLocations, { ...city })) {
         dispatchSaved({
           type: 'REFETCH_SUCCESS',
           id: city.id,
@@ -129,7 +129,7 @@ export function App() {
           weather: {
             tempC: result.tempC,
             code: result.code,
-            fetchedAt: result.fetchedAt ?? Date.now(),
+            fetchedAt: result.fetchedAt,
           },
         });
       }
@@ -174,10 +174,7 @@ export function App() {
   };
 
   const handleAddSavedLocation = (): void => {
-    if (
-      !state.city ||
-      isLocationSaved(savedLocations, { ...state.city, ...{ units: state.units } })
-    ) {
+    if (!state.city || isLocationSaved(savedLocations, { ...state.city })) {
       return;
     }
 
@@ -232,7 +229,7 @@ export function App() {
   const canSaveCurrentCity =
     state.status === 'success' &&
     state.city !== null &&
-    !isLocationSaved(savedLocations, { ...state.city, ...{ units: state.units } });
+    !isLocationSaved(savedLocations, { ...state.city });
 
   return (
     <main>
