@@ -57,3 +57,8 @@
 - **Decision & justification:** Kept `savedLocationsReducer` with `useReducer` so list mutations and per-item weather updates stay in pure, testable transitions, while keeping `savedOptionsOpen` in `useState` as local UI state and synchronizing `SearchBar` / `UnitsSelect` on selection.
 - **Concepts explained:** Why `units` belongs per saved entry (`${id}:${units}` uniqueness) instead of only by city `id`, why `isToday` avoids redundant requests when cached weather is from today, and how `skipNextSearch` prevents extra geocoding calls when restoring a city name externally.
 - **TODO:** Verify field names across `WeatherData` / `SavedLocation` in `src/App.tsx`, run tests/build checks, and deploy the app.
+
+## Feature 5: Persistence via a custom `useLocalStorage` hook
+
+- **Did:** Custom hook implemented which can be reused over application for localStorage data manipilation
+- **TODO:** Check overall application for inconsistency, find potential edge case where can errors occur and prevent from application crash, tests/build checks, and deploy the app.

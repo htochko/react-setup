@@ -7,15 +7,13 @@ import { WeatherCard } from './components/WeatherCard';
 import { fetchCurrentWeather } from './services/weather';
 import type { SelectedLocation, WeatherData } from './types/location';
 import type { DashboardAction, DashboardState } from './types/workflow';
-import {
-  isLocationSaved,
-  loadSavedLocations,
-  persistSavedLocations,
-} from './services/savedLocationsStorage';
-import { getSavedLocationKey, savedLocationsReducer } from './state/savedLocationsReducer';
+import { isLocationSaved, persistSavedLocations } from './services/savedLocationsStorage';
+import { getSavedLocationKey } from './state/savedLocationsReducer';
 import { refetchSavedLocation, removeSavedLocation } from './handlers/savedLocationActions';
 import type { SavedLocation } from './types/savedLocation';
 import { isToday } from './utils/dateFormat';
+import { useLocalStorage } from './hooks/useLocalStorage';
+import { SAVED_LOCATIONS_STORAGE_KEY } from './services/savedLocationsStorage';
 
 const initialState: DashboardState = {
   city: null,
@@ -70,10 +68,20 @@ function dashboardReducer(state: DashboardState, action: DashboardAction): Dashb
 export function App() {
   const [state, dispatch] = useReducer(dashboardReducer, initialState);
   const abortControllerRef = useRef<AbortController | null>(null);
-  const [savedLocations, dispatchSaved] = useReducer(savedLocationsReducer, [], () =>
-    loadSavedLocations(),
+  const [savedLocations, setSavedLocations] = useLocalStorage<SavedLocation[]>(
+    SAVED_LOCATIONS_STORAGE_KEY,
+    [],
   );
   const [savedOptionsOpen, setSavedOptionsOpen] = useState(false);
+  // Sync reducer-managed savedLocations into localStorage via useLocalStorage
+  const [, setPersistedLocations] = useLocalStorage<SavedLocation[]>(
+    SAVED_LOCATIONS_STORAGE_KEY,
+    [],
+  );
+
+  useEffect(() => {
+    setPersistedLocations(savedLocations);
+  }, [savedLocations, setPersistedLocations]);
 
   // Sync savedLocations changes to localStorage
   useEffect(() => {
@@ -122,16 +130,20 @@ export function App() {
 
       // Update cached weather if this city + units pair exists in savedLocations
       if (isLocationSaved(savedLocations, { ...city })) {
-        dispatchSaved({
-          type: 'REFETCH_SUCCESS',
-          id: city.id,
-          units,
-          weather: {
-            tempC: result.tempC,
-            code: result.code,
-            fetchedAt: result.fetchedAt,
-          },
-        });
+        setSavedLocations((prev) =>
+          prev.map((item) =>
+            item.id === city.id && item.units === units
+              ? {
+                  ...item,
+                  weather: {
+                    tempC: result.tempC,
+                    code: result.code,
+                    fetchedAt: result.fetchedAt,
+                  },
+                }
+              : item,
+          ),
+        );
       }
     } catch (error: unknown) {
       if (controller.signal.aborted) {
@@ -174,27 +186,17 @@ export function App() {
   };
 
   const handleAddSavedLocation = (): void => {
-    if (!state.city || isLocationSaved(savedLocations, { ...state.city })) {
+    if (!state.city || isLocationSaved(savedLocations, state.city)) {
       return;
     }
 
-    dispatchSaved({
-      type: 'ADD',
-      location: {
-        id: state.city.id,
-        name: state.city.name,
-        latitude: state.city.latitude,
-        longitude: state.city.longitude,
-        units: state.units,
-        weather: state.weather
-          ? {
-              tempC: state.weather.tempC,
-              code: state.weather.code,
-              fetchedAt: state.weather.fetchedAt ?? Date.now(),
-            }
-          : undefined,
-      },
-    });
+    const nextLocation: SavedLocation = {
+      ...state.city,
+      units: state.units,
+      status: state.status,
+    };
+
+    setSavedLocations((prev) => [...prev, nextLocation]);
   };
 
   const handleSelectSavedLocation = (item: SavedLocation): void => {
@@ -304,11 +306,11 @@ export function App() {
                 <button
                   type="button"
                   disabled={item.status === 'loading'}
-                  onClick={() => void refetchSavedLocation(dispatchSaved, item)}
+                  onClick={() => void refetchSavedLocation(setSavedLocations, item)}
                 >
                   {item.status === 'loading' ? 'Refreshing...' : 'Refetch'}
                 </button>
-                <button type="button" onClick={() => removeSavedLocation(dispatchSaved, item)}>
+                <button type="button" onClick={() => removeSavedLocation(setSavedLocations, item)}>
                   Remove
                 </button>
               </li>
