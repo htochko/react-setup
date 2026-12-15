@@ -22,9 +22,14 @@ export function SavedLocationsList({ items, onRefetch, onRemove }: SavedLocation
 
   return (
     <section aria-label="Saved locations">
-      <h2>Saved Locations</h2>
-      <button type="button" onClick={() => setShouldCrash(true)}>
-        Test Error (Saved Locations)
+      <h2>Saved Locations extended</h2>
+      <button
+        type="button"
+        className="test"
+        onClick={() => setShouldCrash(true)}
+        aria-label="Test Error (Saved Locations)"
+      >
+        💥
       </button>
       <ul>
         {items.map((item) => (
@@ -36,12 +41,13 @@ export function SavedLocationsList({ items, onRefetch, onRemove }: SavedLocation
             </span>
             <button
               type="button"
+              className="action"
               disabled={item.status === 'loading'}
               onClick={() => onRefetch(item)}
             >
               {item.status === 'loading' ? 'Refreshing...' : 'Refetch'}
             </button>
-            <button type="button" onClick={() => onRemove(item)}>
+            <button type="button" className="action" onClick={() => onRemove(item)}>
               Remove
             </button>
           </li>

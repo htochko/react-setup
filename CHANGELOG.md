@@ -77,3 +77,8 @@
 
 - **Did:** most components, hooks, services are covered with tests now
 - **TODO:** Hide test buttons under test mode, apply styling, cover App.tsx with more funstions with tests
+
+### Minimal styling
+
+- **Did:** minimal styling add fur convinience of use
+- **TODO:** Hide test buttons under test mode, cover App.tsx with more funstions with tests

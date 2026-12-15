@@ -4,6 +4,7 @@ import { SearchBar } from './components/SearchBar';
 import { UnitsSelect } from './components/UnitsSelect';
 import { UOM_METRIC, type Unit } from './types/UOM';
 import { WeatherCard } from './components/WeatherCard';
+import { SavedLocationsList } from './components/SavedLocationsList';
 import { fetchCurrentWeather } from './services/weather';
 import type { SelectedLocation, WeatherData } from './types/location';
 import type { DashboardAction, DashboardState } from './types/workflow';
@@ -15,7 +16,7 @@ import { isToday } from './utils/dateFormat';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { SAVED_LOCATIONS_STORAGE_KEY } from './services/savedLocationsStorage';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { SavedLocationsList } from './components/SaveLocationsList';
+import './styles.css';
 
 const initialState: DashboardState = {
   city: null,
@@ -247,14 +248,27 @@ export function App() {
             onClearLocation={handleClearCity}
           />
           <UnitsSelect value={state.units} onChange={handleUnitsChange} />
-          <button
-            type="button"
-            onClick={handleOpenSavedDataset}
-            title="Saved locations"
-            disabled={savedLocations.length === 0}
-          >
-            {` ♥ `}
-          </button>
+          <div className="saved-dropdown-wrap">
+            <button
+              type="button"
+              onClick={handleOpenSavedDataset}
+              title="Saved locations"
+              disabled={savedLocations.length === 0}
+            >
+              {` ♥ `}
+            </button>
+            {savedOptionsOpen && savedLocations.length > 0 && (
+              <ul className="saved-dataset-options">
+                {savedLocations.map((item) => (
+                  <li key={getSavedLocationKey(item.id, item.units)}>
+                    <button type="button" onClick={() => handleSelectSavedLocation(item)}>
+                      {item.name} ({item.units})
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
           <button
             type="button"
             onClick={handleSearch}
@@ -262,17 +276,6 @@ export function App() {
           >
             Search
           </button>
-          {savedOptionsOpen && savedLocations.length > 0 && (
-            <ul className="saved-dataset-options">
-              {savedLocations.map((item) => (
-                <li key={getSavedLocationKey(item.id, item.units)}>
-                  <button type="button" onClick={() => handleSelectSavedLocation(item)}>
-                    {item.name} ({item.units})
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
         </section>
         <ErrorBoundary>
           <section aria-label="Weather results">

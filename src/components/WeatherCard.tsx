@@ -48,8 +48,13 @@ export function WeatherCard({
       <h3>
         Code {data.code} · fetched at {formatFetchedAt(data.fetchedAt)}
       </h3>
-      <button type="button" onClick={() => setShouldCrash(true)}>
-        Test Error (WeatherCard)
+      <button
+        className="test"
+        type="button"
+        onClick={() => setShouldCrash(true)}
+        aria-label="Test Error (WeatherCard)"
+      >
+        💥
       </button>
       <p>
         Temperature: {data.tempC} ({units})
