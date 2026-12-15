@@ -62,3 +62,13 @@
 
 - **Did:** Custom hook implemented which can be reused over application for localStorage data manipilation
 - **TODO:** Check overall application for inconsistency, find potential edge case where can errors occur and prevent from application crash, tests/build checks, and deploy the app.
+
+## Feature 6: Data fetching via `useEffect`, cleanup & `useLocalStorage` sync
+
+- **Did:** new Custom hooks added (`useMainWeatherEffect`, `useSavedItemRefetchEffect`) with `loading → success / error` flow management, resetting via `AbortController`.
+- **TODO:** Find and prevent where data flow can be interrupted via absense of network connection, cover edge cases with tests
+
+### Feature 7: Error Boundary
+
+- **Did:** new Custom hooks added overall application, WeatherCard and SavedLocationsList components are wrapped with own Boundary
+- **TODO:** Hide test buttons under test mode, apply styling, cover funstions with tests

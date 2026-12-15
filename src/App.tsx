@@ -14,6 +14,8 @@ import type { SavedLocation } from './types/savedLocation';
 import { isToday } from './utils/dateFormat';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { SAVED_LOCATIONS_STORAGE_KEY } from './services/savedLocationsStorage';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { SavedLocationsList } from './components/SaveLocationsList';
 
 const initialState: DashboardState = {
   city: null,
@@ -73,6 +75,7 @@ export function App() {
     [],
   );
   const [savedOptionsOpen, setSavedOptionsOpen] = useState(false);
+
   // Sync reducer-managed savedLocations into localStorage via useLocalStorage
   const [, setPersistedLocations] = useLocalStorage<SavedLocation[]>(
     SAVED_LOCATIONS_STORAGE_KEY,
@@ -234,90 +237,73 @@ export function App() {
     !isLocationSaved(savedLocations, { ...state.city });
 
   return (
-    <main>
-      <h1>Weather Dashboard</h1>
-      <section aria-label="Search controls">
-        <SearchBar
-          selectedCityName={state.city?.name}
-          onSelectLocation={handleSelectCity}
-          onClearLocation={handleClearCity}
-        />
-        <UnitsSelect value={state.units} onChange={handleUnitsChange} />
-        <button
-          type="button"
-          onClick={handleOpenSavedDataset}
-          title="Saved locations"
-          disabled={savedLocations.length === 0}
-        >
-          {` ♥ `}
-        </button>
-        <button
-          type="button"
-          onClick={handleSearch}
-          disabled={!state.city || state.status === 'loading'}
-        >
-          Search
-        </button>
-        {savedOptionsOpen && savedLocations.length > 0 && (
-          <ul className="saved-dataset-options">
-            {savedLocations.map((item) => (
-              <li key={getSavedLocationKey(item.id, item.units)}>
-                <button type="button" onClick={() => handleSelectSavedLocation(item)}>
-                  {item.name} ({item.units})
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section aria-label="Weather results">
-        <h2>Weather</h2>
-        <WeatherCard
-          status={state.status}
-          data={state.weather}
-          units={state.units}
-          errorMessage={state.error ?? undefined}
-        >
-          {canSaveCurrentCity && (
-            <button
-              type="button"
-              onClick={handleAddSavedLocation}
-              title="add to saved locations"
-              aria-label="add to saved locations"
-            >
-              ♥ Add to saved locations
-            </button>
+    <ErrorBoundary>
+      <main>
+        <h1>Weather Dashboard</h1>
+        <section aria-label="Search controls">
+          <SearchBar
+            selectedCityName={state.city?.name}
+            onSelectLocation={handleSelectCity}
+            onClearLocation={handleClearCity}
+          />
+          <UnitsSelect value={state.units} onChange={handleUnitsChange} />
+          <button
+            type="button"
+            onClick={handleOpenSavedDataset}
+            title="Saved locations"
+            disabled={savedLocations.length === 0}
+          >
+            {` ♥ `}
+          </button>
+          <button
+            type="button"
+            onClick={handleSearch}
+            disabled={!state.city || state.status === 'loading'}
+          >
+            Search
+          </button>
+          {savedOptionsOpen && savedLocations.length > 0 && (
+            <ul className="saved-dataset-options">
+              {savedLocations.map((item) => (
+                <li key={getSavedLocationKey(item.id, item.units)}>
+                  <button type="button" onClick={() => handleSelectSavedLocation(item)}>
+                    {item.name} ({item.units})
+                  </button>
+                </li>
+              ))}
+            </ul>
           )}
-        </WeatherCard>
-      </section>
-
-      {savedLocations.length > 0 && (
-        <section aria-label="Saved locations">
-          <h2>Saved Locations</h2>
-          <ul>
-            {savedLocations.map((item) => (
-              <li key={getSavedLocationKey(item.id, item.units)}>
-                <span>
-                  {item.name} ({item.units}) — {item.status}
-                  {item.weather ? `: ${item.weather.tempC}°` : ''}
-                  {item.error ? ` (${item.error})` : ''}
-                </span>
+        </section>
+        <ErrorBoundary>
+          <section aria-label="Weather results">
+            <h2>Weather</h2>
+            <WeatherCard
+              status={state.status}
+              data={state.weather}
+              units={state.units}
+              errorMessage={state.error ?? undefined}
+            >
+              {canSaveCurrentCity && (
                 <button
                   type="button"
-                  disabled={item.status === 'loading'}
-                  onClick={() => void refetchSavedLocation(setSavedLocations, item)}
+                  onClick={handleAddSavedLocation}
+                  title="add to saved locations"
+                  aria-label="add to saved locations"
                 >
-                  {item.status === 'loading' ? 'Refreshing...' : 'Refetch'}
+                  ♥ Add to saved locations
                 </button>
-                <button type="button" onClick={() => removeSavedLocation(setSavedLocations, item)}>
-                  Remove
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-    </main>
+              )}
+            </WeatherCard>
+          </section>
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <SavedLocationsList
+            items={savedLocations}
+            onRefetch={(item) => void refetchSavedLocation(setSavedLocations, item)}
+            onRemove={(item) => void removeSavedLocation(setSavedLocations, item)}
+          />
+        </ErrorBoundary>
+      </main>
+    </ErrorBoundary>
   );
 }
