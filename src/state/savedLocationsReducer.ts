@@ -1,7 +1,5 @@
 // src/state/savedLocationsReducer.ts
-import type { SavedLocation, SavedLocationsAction
-    
-} from '../types/savedLocation';
+import type { SavedLocation, SavedLocationsAction } from '../types/savedLocation';
 import type { Unit } from '../types/UOM';
 
 export function getSavedLocationKey(id: string, units: Unit): string {
@@ -19,9 +17,7 @@ export function savedLocationsReducer(
 
     case 'ADD': {
       const targetKey = getSavedLocationKey(action.location.id, action.location.units);
-      const exists = state.some(
-        (item) => getSavedLocationKey(item.id, item.units) === targetKey,
-      );
+      const exists = state.some((item) => getSavedLocationKey(item.id, item.units) === targetKey);
       if (exists) {
         return state;
       }
@@ -35,9 +31,7 @@ export function savedLocationsReducer(
 
     case 'REMOVE': {
       const targetKey = getSavedLocationKey(action.id, action.units);
-      return state.filter(
-        (item) => getSavedLocationKey(item.id, item.units) !== targetKey,
-      );
+      return state.filter((item) => getSavedLocationKey(item.id, item.units) !== targetKey);
     }
 
     case 'REFETCH_START': {
