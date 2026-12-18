@@ -1,11 +1,14 @@
+// src/App.test.tsx
 import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
 import { App } from './App';
 
-// Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
-// Replace / expand with real behavior tests as you build the app (see TASK.md, Feature 8).
 describe('App', () => {
-  it('renders the starting heading', () => {
+  it('renders navigation links', async () => {
     render(<App />);
-    expect(screen.getByRole('heading', { name: /character catalog/iu })).toBeInTheDocument();
+
+    // Router renders asynchronously, so wait with findByRole
+    expect(await screen.findByRole('link', { name: /characters/i })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: /about/i })).toBeInTheDocument();
   });
 });
