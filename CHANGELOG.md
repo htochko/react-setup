@@ -17,3 +17,17 @@
 ### AI Usage
 
 - Used an AI assistant to compare React Router vs. TanStack Router trade-offs (modes, `validateSearch`, lazy loading, `Outlet`, and `401`/`403` guard patterns) and to verify the Feature 1 setup checklist. Final architectural choices and TypeScript configuration updates were reviewed and applied independently. No sensitive data was shared.
+
+## Feature 2 - 2026-12-18
+
+### Added
+
+- Code-based routing with TanStack Router (`src/router.tsx`) using `import.meta.env.BASE_URL` for GitHub Pages compatibility.
+- Root layout with navigation links, `<Outlet />`, and a 404 fallback handler.
+- Nested route architecture: `/` (redirects to `/characters`), `/about`, `/characters`, and `/characters/$characterId`.
+- Typed URL search parameter validation (`validateSearch`) on `/characters` for `page` and `search`, synced with pagination and search controls in `CharactersPage`.
+- Integration test in `src/App.test.tsx` verifying async redirection from `/` to `/characters` without error screens.
+
+### Changed
+
+- Updated `CharactersPage` to read child route parameters via `useParams({ strict: false })` for dynamic headings and highlight the active character link via `activeProps`.

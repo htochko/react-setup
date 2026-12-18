@@ -11,13 +11,32 @@ import { AboutPage } from './pages/about/AboutPage';
 import { CharacterPage } from './pages/character/CharacterPage';
 import { CharactersPage } from './pages/characters/CharactersPage';
 
+export interface CharactersSearch {
+  page: number;
+  search?: string;
+}
+
+export function validateCharactersSearch(raw: Record<string, unknown>): CharactersSearch {
+  // Reject booleans/objects/arrays before coercing to Number
+  const rawPage =
+    typeof raw.page === 'number' || typeof raw.page === 'string' ? Number(raw.page) : NaN;
+  const page = Number.isInteger(rawPage) && rawPage > 0 ? rawPage : 1;
+
+  const trimmedSearch = typeof raw.search === 'string' ? raw.search.trim() : '';
+  const search = trimmedSearch.length > 0 ? trimmedSearch : undefined;
+
+  return { page, search };
+}
+
 //(layout) + 404
 const rootRoute = createRootRoute({
   component: () => (
     <>
       <header>
         <nav>
-          <Link to="/characters">Characters</Link>
+          <Link to="/characters" search={{ page: 1 }}>
+            Characters
+          </Link>
           <Link to="/about">About</Link>
         </nav>
       </header>
@@ -34,7 +53,7 @@ const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
   beforeLoad: () => {
-    throw redirect({ to: '/characters' });
+    throw redirect({ to: '/characters', search: { page: 1 } });
   },
 });
 
@@ -49,6 +68,7 @@ const aboutRoute = createRoute({
 const charactersRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/characters',
+  validateSearch: validateCharactersSearch,
   component: () => <CharactersPage />,
 });
 
