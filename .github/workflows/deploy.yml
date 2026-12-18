@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - routing_htochko
-      - main
   workflow_dispatch:
 
 permissions:
