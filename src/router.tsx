@@ -10,6 +10,7 @@ import {
 import { AboutPage } from './pages/about/AboutPage';
 import { CharacterPage } from './pages/character/CharacterPage';
 import { CharactersPage } from './pages/characters/CharactersPage';
+import { fetchCharacters, fetchCharacterById } from './api/characers';
 
 export interface CharactersSearch {
   page: number;
@@ -34,7 +35,10 @@ const rootRoute = createRootRoute({
     <>
       <header>
         <nav>
-          <Link to="/characters" search={{ page: 1 }}>
+          <Link
+            to="/characters"
+            search={{ page: Number(new URLSearchParams(globalThis.location.search).get('page')) }}
+          >
             Characters
           </Link>
           <Link to="/about">About</Link>
@@ -67,6 +71,14 @@ const aboutRoute = createRoute({
 //  /characters (list + Outlet will be used for details)
 const charactersRoute = createRoute({
   getParentRoute: () => rootRoute,
+  loader: async () =>
+    await fetchCharacters({
+      page: Number(new URLSearchParams(globalThis.location.search).get('page')),
+    }),
+  loaderDeps: ({ search }) => ({
+    page: search.page,
+    search: search.search,
+  }),
   path: '/characters',
   validateSearch: validateCharactersSearch,
   component: () => <CharactersPage />,
@@ -80,6 +92,9 @@ function CharacterDetailRouteView() {
 // /characters/$characterId (nested detail view inside Outlet)
 const characterDetailRoute = createRoute({
   getParentRoute: () => charactersRoute,
+  loader: async ({ params }) => {
+    return await fetchCharacterById(params.characterId);
+  },
   path: '$characterId',
   component: CharacterDetailRouteView,
 });

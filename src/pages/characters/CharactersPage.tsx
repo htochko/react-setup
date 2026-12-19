@@ -1,5 +1,13 @@
 // src/pages/characters/CharactersPage.tsx
-import { Link, Outlet, useNavigate, useParams, useSearch } from '@tanstack/react-router';
+import {
+  Link,
+  Outlet,
+  useNavigate,
+  useParams,
+  useSearch,
+  useLoaderData,
+} from '@tanstack/react-router';
+import { Paginator } from '../../components/Paginator';
 
 export function CharactersPage() {
   const { characterId } = useParams({ strict: false });
@@ -7,6 +15,8 @@ export function CharactersPage() {
   const navigate = useNavigate({ from: '/characters' });
 
   const title = characterId ? `Character: ${characterId}` : 'Characters';
+
+  const { items, totalPages } = useLoaderData({ from: '/characters' });
 
   const handlePageChange = (nextPage: number) => {
     navigate({
@@ -48,18 +58,37 @@ export function CharactersPage() {
       />
 
       <ul>
-        <li>
-          <Link
-            to="/characters/$characterId"
-            params={{ characterId: 'kolobok' }}
-            search={(prev) => ({ ...prev, page: prev.page ?? 1 })}
-            activeProps={{ className: 'is-selected', 'aria-current': 'page' }}
-          >
-            Kolobok
-          </Link>
-        </li>
+        {items.map(({ id, name, status, species, gender }) => (
+          <li key={id}>
+            <Link
+              to="/characters/$characterId"
+              params={{ characterId: id.toString() }}
+              search={(prev) => ({ ...prev, page: prev.page ?? 1 })}
+              activeProps={
+                id === Number(characterId)
+                  ? { className: 'is-selected', 'aria-current': 'page' }
+                  : {}
+              }
+            >
+              {name} | species: {species} | gender: gender {gender} | status {status}
+            </Link>
+          </li>
+        ))}
       </ul>
-
+      <Paginator
+        currentPage={page}
+        totalPages={totalPages}
+        renderLink={({ page: targetPage, isCurrent, className }) => (
+          <Link
+            to={characterId ? '/characters/$characterId' : '/characters'}
+            search={(prev) => ({ ...prev, page: targetPage })}
+            aria-current={isCurrent ? 'page' : undefined}
+            className={className}
+          >
+            {targetPage}
+          </Link>
+        )}
+      />
       {/* Nested /characters/$characterId route renders here */}
       <Outlet />
     </section>
