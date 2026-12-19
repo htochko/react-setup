@@ -31,3 +31,12 @@
 ### Changed
 
 - Updated `CharactersPage` to read child route parameters via `useParams({ strict: false })` for dynamic headings and highlight the active character link via `activeProps`.
+
+## Feature 3 - 2026-12-19
+
+### Added
+
+- The list page shows items and pagination controls (visible after data loads).
+- The current page is reflected in the URL and always matches the visible page.
+- Changing the search resets the page to 1 and updates the URL.
+- Primitive loaders

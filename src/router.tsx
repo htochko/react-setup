@@ -6,6 +6,7 @@ import {
   redirect,
   Link,
   Outlet,
+  isNotFound,
 } from '@tanstack/react-router';
 import { AboutPage } from './pages/about/AboutPage';
 import { CharacterPage } from './pages/character/CharacterPage';
@@ -27,6 +28,20 @@ export function validateCharactersSearch(raw: Record<string, unknown>): Characte
   const search = trimmedSearch.length > 0 ? trimmedSearch : undefined;
 
   return { page, search };
+}
+
+function extractErrorMessage(error: unknown): string {
+  if (error instanceof Error) return error.message;
+  if (typeof error === 'string') return error;
+  if (
+    typeof error === 'object' &&
+    error !== null &&
+    'message' in error &&
+    typeof (error as { message: unknown }).message === 'string'
+  ) {
+    return (error as { message: string }).message;
+  }
+  return 'Something went wrong.';
 }
 
 //(layout) + 404
@@ -71,16 +86,15 @@ const aboutRoute = createRoute({
 //  /characters (list + Outlet will be used for details)
 const charactersRoute = createRoute({
   getParentRoute: () => rootRoute,
-  loader: async () =>
-    await fetchCharacters({
-      page: Number(new URLSearchParams(globalThis.location.search).get('page')),
-    }),
   loaderDeps: ({ search }) => ({
     page: search.page,
-    search: search.search,
+    search: search.search?.trim() || '',
   }),
+  loader: async ({ deps, abortController }) =>
+    await fetchCharacters({ page: deps.page, search: deps.search, signal: abortController.signal }),
   path: '/characters',
   validateSearch: validateCharactersSearch,
+  pendingComponent: () => <p>Loading characters list…</p>,
   component: () => <CharactersPage />,
 });
 
@@ -97,6 +111,13 @@ const characterDetailRoute = createRoute({
   },
   path: '$characterId',
   component: CharacterDetailRouteView,
+  pendingComponent: () => <p>Loading character…</p>,
+  errorComponent: ({ error }) => {
+    if (isNotFound(error)) {
+      return <p>Character not found.</p>;
+    }
+    return <p role="alert">{extractErrorMessage(error)}</p>;
+  },
 });
 
 // Get router tree
