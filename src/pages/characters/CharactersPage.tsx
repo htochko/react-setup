@@ -9,6 +9,8 @@ import {
   useLoaderData,
 } from '@tanstack/react-router';
 import { Paginator } from '../../components/Paginator';
+import { SearchInput, type SearchInputHandle } from '../../components/SearchInput';
+import { HighlightMatch } from '../../components/HighlightMatch';
 
 const MIN_SEARCH_CHARS = 3;
 const SEARCH_DEBOUNCE_MS = 300;
@@ -54,6 +56,7 @@ export function CharactersPage() {
   const title = characterId ? `Character: ${characterId}` : 'Characters';
 
   const handlePageChange = (nextPage: number) => {
+    searchInputRef.current?.cancelPendingSearch();
     navigate({
       search: (prev) => ({ ...prev, page: nextPage }),
     });
@@ -92,7 +95,7 @@ export function CharactersPage() {
             <Link
               to="/characters/$characterId"
               params={{ characterId: id.toString() }}
-              search={(prev) => ({ ...prev, page: prev.page ?? 1 })}
+              search={(prev) => ({ ...prev, page: prev.page ?? 1, search: prev?.search })}
               activeProps={
                 id === Number(characterId)
                   ? { className: 'is-selected', 'aria-current': 'page' }
@@ -108,7 +111,7 @@ export function CharactersPage() {
       <Paginator
         currentPage={page}
         totalPages={totalPages}
-        to="/characters"
+        to={characterId ? '/characters/$characterId' : '/characters'}
         search={(targetPage) => (prev) => ({ ...prev, page: targetPage })}
       />
 
@@ -117,3 +120,17 @@ export function CharactersPage() {
     </section>
   );
 }
+
+/**
+ * 
+ navigate({
+      to: characterId ? '/characters/$characterId' : '/characters',
+      ...(characterId ? { params: { characterId } } : {}),
+      search: (prev) => ({
+        ...prev,
+        search: nextSearch,
+        page: 1,
+      }),
+      replace: true,
+    });
+ */

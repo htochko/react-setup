@@ -8,6 +8,16 @@ export interface Character {
   image: string;
 }
 
+export interface Location {
+  name: string;
+  url: string;
+}
+export interface CharacterDetails extends Character {
+  origin: Location;
+  location: Location;
+  episode: string[];
+}
+
 export interface CharactersPageResult {
   items: Character[];
   totalPages: number;
@@ -64,7 +74,7 @@ export async function fetchCharacters({
 export async function fetchCharacterById(
   characterId: string,
   signal?: AbortSignal,
-): Promise<Character> {
+): Promise<CharacterDetails> {
   const response = await fetch(`${BASE_URL}/character/${encodeURIComponent(characterId)}`, {
     signal,
   });
@@ -73,5 +83,5 @@ export async function fetchCharacterById(
     throw new Error(`Failed to fetch character ${characterId} (${response.status})`);
   }
 
-  return (await response.json()) as Character;
+  return (await response.json()) as CharacterDetails;
 }
