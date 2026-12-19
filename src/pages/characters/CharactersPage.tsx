@@ -78,16 +78,8 @@ export function CharactersPage() {
       <Paginator
         currentPage={page}
         totalPages={totalPages}
-        renderLink={({ page: targetPage, isCurrent, className }) => (
-          <Link
-            to={characterId ? '/characters/$characterId' : '/characters'}
-            search={(prev) => ({ ...prev, page: targetPage })}
-            aria-current={isCurrent ? 'page' : undefined}
-            className={className}
-          >
-            {targetPage}
-          </Link>
-        )}
+        to="/characters"
+        search={(targetPage) => (prev) => ({ ...prev, page: targetPage })}
       />
       {/* Nested /characters/$characterId route renders here */}
       <Outlet />
