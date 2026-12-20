@@ -40,3 +40,12 @@
 - The current page is reflected in the URL and always matches the visible page.
 - Changing the search resets the page to 1 and updates the URL.
 - Primitive loaders
+
+## Feature 4 - 2026-12-20
+
+### Added
+
+- Extracted imput search
+- Clicking an item opens a detail view (route with a param) beside the list, rendered via Outlet.
+- A loading indicator shows while details load; a close control hides them.
+- On first load no item is selected. The URL reflects page + selected item.

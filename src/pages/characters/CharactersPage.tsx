@@ -1,5 +1,5 @@
 // src/pages/characters/CharactersPage.tsx
-import { useEffect, useState } from 'react';
+import { useRef } from 'react';
 import {
   Link,
   Outlet,
@@ -10,50 +10,15 @@ import {
 } from '@tanstack/react-router';
 import { Paginator } from '../../components/Paginator';
 import { SearchInput, type SearchInputHandle } from '../../components/SearchInput';
-import { HighlightMatch } from '../../components/HighlightMatch';
-
-const MIN_SEARCH_CHARS = 3;
-const SEARCH_DEBOUNCE_MS = 300;
 
 export function CharactersPage() {
   const { characterId } = useParams({ strict: false });
   const { page = 1, search } = useSearch({ from: '/characters' });
   const navigate = useNavigate({ from: '/characters' });
   const { items, totalPages } = useLoaderData({ from: '/characters' });
-
-  const [draft, setDraft] = useState(search ?? '');
-
-  const currentSearch = search ?? '';
-  const [syncedSearch, setSyncedSearch] = useState(currentSearch);
-
-  if (currentSearch !== syncedSearch) {
-    setSyncedSearch(currentSearch);
-    setDraft(currentSearch);
-  }
-
-  // Wait 300ms after typing stops; only commit >= 3 chars (or empty to clear)
-  useEffect(() => {
-    const trimmed = draft.trim();
-    if (trimmed.length > 0 && trimmed.length < MIN_SEARCH_CHARS) return;
-
-    const nextSearch = trimmed.length >= MIN_SEARCH_CHARS ? trimmed : undefined;
-    if (nextSearch === search) return;
-
-    const timer = window.setTimeout(() => {
-      navigate({
-        search: (prev) => ({
-          ...prev,
-          search: nextSearch,
-          page: 1,
-        }),
-        replace: true,
-      });
-    }, SEARCH_DEBOUNCE_MS);
-
-    return () => window.clearTimeout(timer);
-  }, [draft, search, navigate]);
-
   const title = characterId ? `Character: ${characterId}` : 'Characters';
+
+  const searchInputRef = useRef<SearchInputHandle>(null);
 
   const handlePageChange = (nextPage: number) => {
     searchInputRef.current?.cancelPendingSearch();
@@ -80,13 +45,24 @@ export function CharactersPage() {
       </select>
 
       <div className="search-box">
-        <input
-          type="search"
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          placeholder="Search characters (min 3 letters)..."
-          aria-label="Search characters"
+        <SearchInput
+          ref={searchInputRef}
+          initialValue={search ?? ''}
+          itemsName="characters"
+          onCommitSearch={(nextSearch) => {
+            navigate({
+              to: characterId ? '/characters/$characterId' : '/characters',
+              ...(characterId ? { params: { characterId } } : {}),
+              search: (prev) => ({
+                ...prev,
+                search: nextSearch,
+                page: 1,
+              }),
+              replace: true,
+            });
+          }}
         />
+        ;
       </div>
 
       <ul>
@@ -115,8 +91,9 @@ export function CharactersPage() {
         search={(targetPage) => (prev) => ({ ...prev, page: targetPage })}
       />
 
-      {/* Nested /characters/$characterId route renders here */}
-      <Outlet />
+      <aside className="characters-detail-pane" aria-label="Character detail">
+        <Outlet />
+      </aside>
     </section>
   );
 }
