@@ -65,7 +65,7 @@ export function Paginator({
         {label}
       </button>
     ) : (
-      <Link to={to} search={search(page)} className="paginator-btn">
+      <Link to={to} search={search(page)} className="paginator-btn" aria-label={`${label} page`}>
         {label}
       </Link>
     );
