@@ -67,3 +67,9 @@
 ### Added
 
 - Any unknown route shows a 404 page with a clear message and a link back to the app. Works on localhost.
+
+## Feature 8 - 2026-12-20
+
+### Added
+
+- Vitest + RTL tests covering routing, pagination, and the detail view. Network mocked. Coverage ≥80% as per the thresholds.

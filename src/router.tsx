@@ -6,7 +6,6 @@ import {
   redirect,
   Link,
   Outlet,
-  isNotFound,
 } from '@tanstack/react-router';
 import { AboutPage } from './pages/about/AboutPage';
 import { CharacterPage } from './pages/character/CharacterPage';
@@ -113,16 +112,12 @@ const characterDetailRoute = createRoute({
   path: '$characterId',
   component: CharacterDetailRouteView,
   pendingComponent: () => <p>Loading character…</p>,
-  errorComponent: ({ error }) => {
-    if (isNotFound(error)) {
-      return <p>Character not found.</p>;
-    }
-    return <p role="alert">{extractErrorMessage(error)}</p>;
-  },
+  notFoundComponent: () => <p>Character not found.</p>,
+  errorComponent: ({ error }) => <p role="alert">{extractErrorMessage(error)}</p>,
 });
 
 // Get router tree
-const routeTree = rootRoute.addChildren([
+export const routeTree = rootRoute.addChildren([
   indexRoute,
   aboutRoute,
   charactersRoute.addChildren([characterDetailRoute]),
