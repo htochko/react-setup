@@ -17,7 +17,7 @@ export function CharactersPage() {
   const { page = 1, search } = useSearch({ from: '/characters' });
   const navigate = useNavigate({ from: '/characters' });
   const { items, totalPages } = useLoaderData({ from: '/characters' });
-  const title = characterId ? `Character: ${characterId}` : 'Characters';
+  const title = characterId ? `Character: ${characterId}` : 'Character Catalog';
 
   const searchInputRef = useRef<SearchInputHandle>(null);
 

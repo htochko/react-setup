@@ -21,7 +21,7 @@ it('redirects from main path to /characters without showing an error screen', as
   render(<App />);
 
   // Wait for async router redirect and CharactersPage heading
-  expect(await screen.findByRole('heading', { name: /characters/iu })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: /character catalog/iu })).toBeInTheDocument();
 
   // Verify no 404 / error screen is rendered
   expect(screen.queryByText(/page not found/iu)).not.toBeInTheDocument();
