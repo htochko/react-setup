@@ -10,6 +10,7 @@ import {
 } from '@tanstack/react-router';
 import { Paginator } from '../../components/Paginator';
 import { SearchInput, type SearchInputHandle } from '../../components/SearchInput';
+import { HighlightMatch } from '../../components/HighlightMatch';
 
 export function CharactersPage() {
   const { characterId } = useParams({ strict: false });
@@ -78,7 +79,7 @@ export function CharactersPage() {
                   : {}
               }
             >
-              {name} | species: {species} | gender: {gender} | status: {status}
+              <HighlightMatch text={name} query={search} /> {name} | species: {species} | gender: {gender} | status: {status}
             </Link>
           </li>
         ))}

@@ -49,3 +49,9 @@
 - Clicking an item opens a detail view (route with a param) beside the list, rendered via Outlet.
 - A loading indicator shows while details load; a close control hides them.
 - On first load no item is selected. The URL reflects page + selected item.
+
+## Feature 5 - 2026-12-20
+
+### Added
+
+- As A search control filters results and is reflected in the URL already implemented in Feature 2 and 3 component HighlightMatch added
