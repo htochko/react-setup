@@ -11,6 +11,7 @@ import {
 import { AboutPage } from './pages/about/AboutPage';
 import { CharacterPage } from './pages/character/CharacterPage';
 import { CharactersPage } from './pages/characters/CharactersPage';
+import { NotFoundPage } from './pages/not-found/NotFoundPage';
 import { fetchCharacters, fetchCharacterById } from './api/characers';
 
 export interface CharactersSearch {
@@ -64,7 +65,7 @@ const rootRoute = createRootRoute({
       </main>
     </>
   ),
-  notFoundComponent: () => <div>404 — Page not found</div>,
+  notFoundComponent: NotFoundPage,
 });
 
 // Redirect root path '/' to the canonical '/characters' route
@@ -133,6 +134,7 @@ const basepath = import.meta.env.BASE_URL.replace(/\/$/u, '') || '/';
 export const router = createRouter({
   routeTree,
   basepath,
+  defaultNotFoundComponent: NotFoundPage,
 });
 
 // resister router type for <Link to="...">

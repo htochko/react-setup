@@ -61,3 +61,9 @@
 ### Added
 
 - An About page with author info and a link to the RS School React course, reachable via a nav link.
+
+## Feature 7 - 2026-12-20
+
+### Added
+
+- Any unknown route shows a 404 page with a clear message and a link back to the app. Works on localhost.
