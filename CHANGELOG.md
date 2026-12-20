@@ -55,3 +55,9 @@
 ### Added
 
 - As A search control filters results and is reflected in the URL already implemented in Feature 2 and 3 component HighlightMatch added
+
+## Feature 6 - 2026-12-20
+
+### Added
+
+- An About page with author info and a link to the RS School React course, reachable via a nav link.

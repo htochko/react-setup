@@ -79,7 +79,8 @@ export function CharactersPage() {
                   : {}
               }
             >
-              <HighlightMatch text={name} query={search} /> {name} | species: {species} | gender: {gender} | status: {status}
+              <HighlightMatch text={name} query={search} /> {name} | species: {species} | gender:{' '}
+              {gender} | status: {status}
             </Link>
           </li>
         ))}
