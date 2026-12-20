@@ -1,6 +1,6 @@
 // src/components/HighlightMatch.tsx
 function escapeRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/giu, '\\$&');
+  return value.replaceAll(/[.*+?^${}()|[\]\\]/giu, '\\$&');
 }
 
 export function HighlightMatch({ text, query }: { text: string; query?: string }) {

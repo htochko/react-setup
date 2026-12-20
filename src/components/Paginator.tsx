@@ -6,9 +6,13 @@ export type PaginatorProps = {
   currentPage: number;
   totalPages: number;
   to?: LinkProps['to'];
-  search: (page: number) => SearchUpdater;
+  search?: (page: number) => SearchUpdater;
   className?: string;
 };
+
+const defaultSearch =
+  (page: number): SearchUpdater =>
+  (prev) => ({ ...prev, page });
 
 const range = (start: number, end: number) =>
   Array.from({ length: Math.max(0, end - start + 1) }, (_, i) => start + i);
@@ -44,7 +48,7 @@ export function Paginator({
   currentPage,
   totalPages,
   to = '.',
-  search,
+  search = defaultSearch,
   className = '',
 }: PaginatorProps) {
   if (totalPages <= 1) return null;
