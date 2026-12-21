@@ -39,9 +39,10 @@ jobs:
 
       - name: Typecheck, test, and build
         run: |
-          pnpm tsc --noEmit
+          pnpm tsc -p tsconfig.app.json --noEmit
           pnpm test -- --run --coverage
           pnpm vite build
+          node scripts/copy-404.mjs
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
