@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build --base=/react-setup/routing/ && node -e \"require('fs').copyFileSync('dist/index.html', 'dist/404.html')\"",
+    "build": "tsc -p tsconfig.json --noEmit && vite build --base=/react-setup/ && node scripts/copy-404.mjs",
     "preview": "vite preview",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",

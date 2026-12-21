@@ -4,7 +4,7 @@ const BASE_PATH = '/react-setup';
 
 test.describe('Characters & routing journeys', () => {
   test('app loads and shows the starting heading', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     await expect(page.getByRole('heading', { name: /character catalog/iu })).toBeVisible();
   });
   test('redirects root to characters list and paginates while keeping search', async ({ page }) => {
