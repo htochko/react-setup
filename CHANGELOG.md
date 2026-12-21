@@ -73,3 +73,9 @@
 ### Added
 
 - Vitest + RTL tests covering routing, pagination, and the detail view. Network mocked. Coverage ≥80% as per the thresholds.
+
+## Feature 9: End-to-end tests - 2026-12-20
+
+### Added
+
+- Playwright E2E specs in `e2e/` cover the key user journeys: paginating the list, opening and closing adetail view, searching, and hitting a 404. Tests run against the built app (`pnpm build && pnpm preview`) and pass headlessly.
