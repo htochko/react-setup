@@ -11,13 +11,14 @@ import {
 import { Paginator } from '../../components/Paginator';
 import { SearchInput, type SearchInputHandle } from '../../components/SearchInput';
 import { HighlightMatch } from '../../components/HighlightMatch';
+import { Badges } from '../../components/Badges';
 
 export function CharactersPage() {
   const { characterId } = useParams({ strict: false });
   const { page = 1, search } = useSearch({ from: '/characters' });
   const navigate = useNavigate({ from: '/characters' });
   const { items, totalPages } = useLoaderData({ from: '/characters' });
-  const title = characterId ? `Character: ${characterId}` : 'Character Catalog';
+  const title = characterId ? `Character: #${characterId}` : 'Character Catalog';
 
   const searchInputRef = useRef<SearchInputHandle>(null);
 
@@ -31,39 +32,41 @@ export function CharactersPage() {
   return (
     <section>
       <h1>{title}</h1>
+      <div className="characters-toolbar">
+        <div className="search-box">
+          <SearchInput
+            ref={searchInputRef}
+            initialValue={search ?? ''}
+            itemsName="characters"
+            onCommitSearch={(nextSearch) => {
+              navigate({
+                to: characterId ? '/characters/$characterId' : '/characters',
+                ...(characterId ? { params: { characterId } } : {}),
+                search: (prev) => ({
+                  ...prev,
+                  search: nextSearch,
+                  page: 1,
+                }),
+                replace: true,
+              });
+            }}
+          />
+        </div>
 
-      <label htmlFor="characters-page">Page: {page}</label>
-      <select
-        id="characters-page"
-        value={page}
-        onChange={(e) => handlePageChange(Number(e.target.value))}
-      >
-        {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-          <option key={p} value={p}>
-            {p}
-          </option>
-        ))}
-      </select>
-
-      <div className="search-box">
-        <SearchInput
-          ref={searchInputRef}
-          initialValue={search ?? ''}
-          itemsName="characters"
-          onCommitSearch={(nextSearch) => {
-            navigate({
-              to: characterId ? '/characters/$characterId' : '/characters',
-              ...(characterId ? { params: { characterId } } : {}),
-              search: (prev) => ({
-                ...prev,
-                search: nextSearch,
-                page: 1,
-              }),
-              replace: true,
-            });
-          }}
-        />
-        ;
+        <div className="page-select-group">
+          <label htmlFor="characters-page">Page: {page}</label>
+          <select
+            id="characters-page"
+            value={page}
+            onChange={(e) => handlePageChange(Number(e.target.value))}
+          >
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+              <option key={p} value={p}>
+                {p}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       <ul>
@@ -78,9 +81,12 @@ export function CharactersPage() {
                   ? { className: 'is-selected', 'aria-current': 'page' }
                   : {}
               }
+              activeOptions={{ includeSearch: false }}
             >
-              <HighlightMatch text={name} query={search} /> {name} | species: {species} | gender:{' '}
-              {gender} | status: {status}
+              <span>
+                <HighlightMatch text={name} query={search} />
+              </span>
+              <Badges gender={gender} species={species} status={status} />
             </Link>
           </li>
         ))}
@@ -99,17 +105,3 @@ export function CharactersPage() {
     </section>
   );
 }
-
-/**
- * 
- navigate({
-      to: characterId ? '/characters/$characterId' : '/characters',
-      ...(characterId ? { params: { characterId } } : {}),
-      search: (prev) => ({
-        ...prev,
-        search: nextSearch,
-        page: 1,
-      }),
-      replace: true,
-    });
- */

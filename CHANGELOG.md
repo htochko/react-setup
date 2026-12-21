@@ -79,3 +79,9 @@
 ### Added
 
 - Playwright E2E specs in `e2e/` cover the key user journeys: paginating the list, opening and closing adetail view, searching, and hitting a 404. Tests run against the built app (`pnpm build && pnpm preview`) and pass headlessly.
+
+## 2026-12-21
+
+### Added
+
+- Basic styles applied

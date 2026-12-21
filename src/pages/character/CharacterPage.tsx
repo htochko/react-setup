@@ -1,6 +1,7 @@
 // /src/pages/character/CharacterPage.tsx
 import { Link } from '@tanstack/react-router';
 import { useLoaderData } from '@tanstack/react-router';
+import { Badges } from '../../components/Badges';
 
 export interface CharacterProps {
   characterId: string;
@@ -18,9 +19,9 @@ export function CharacterPage(props: CharacterProps) {
         ×
       </Link>
       <h2>{character.name}</h2>
-      <p>Status: {character.status}</p>
-      <p>Gender: {character.gender}</p>
-      <p>Species: {character.species}</p>
+      <p>
+        <Badges gender={character.gender} species={character.species} status={character.status} />
+      </p>
       <img
         src={character.image}
         loading="lazy"

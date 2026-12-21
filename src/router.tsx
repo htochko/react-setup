@@ -52,11 +52,15 @@ const rootRoute = createRootRoute({
         <nav>
           <Link
             to="/characters"
+            activeOptions={{ exact: false, includeSearch: false }}
+            activeProps={{ className: 'nav-link--active' }}
             search={{ page: Number(new URLSearchParams(globalThis.location.search).get('page')) }}
           >
             Characters
           </Link>
-          <Link to="/about">About</Link>
+          <Link to="/about" activeProps={{ className: 'nav-link--active' }}>
+            About
+          </Link>
         </nav>
       </header>
       <main>
