@@ -17,7 +17,7 @@ export function CharactersPage() {
   const { characterId } = useParams({ strict: false });
   const { page = 1, search } = useSearch({ from: '/characters' });
   const navigate = useNavigate({ from: '/characters' });
-  const { items, totalPages } = useLoaderData({ from: '/characters' });
+  const { items, totalPages, errors } = useLoaderData({ from: '/characters' });
   const title = characterId ? `Character: #${characterId}` : 'Character Catalog';
 
   const searchInputRef = useRef<SearchInputHandle>(null);
@@ -50,9 +50,9 @@ export function CharactersPage() {
                 replace: true,
               });
             }}
-          />
+          ></SearchInput>
+          <span className="search-error-message">{errors?.search ? errors.search : ''}</span>
         </div>
-
         <div className="page-select-group">
           <label htmlFor="characters-page">Page: {page}</label>
           <select

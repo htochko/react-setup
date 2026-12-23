@@ -21,6 +21,7 @@ export interface CharacterDetails extends Character {
 export interface CharactersPageResult {
   items: Character[];
   totalPages: number;
+  errors?: { search: string } | null;
 }
 
 interface ApiInfo {
@@ -56,7 +57,13 @@ export async function fetchCharacters({
 
   // Rick and Morty API returns 404 when a filter matches no characters
   if (response.status === 404) {
-    return { items: [], totalPages: 1 };
+    let errors = null;
+    const respond = { items: [], totalPages: 1 };
+
+    if (search) {
+      errors = { errors: { search: `Nothing found for "${search}"` } };
+    }
+    return Object.assign(respond, errors);
   }
 
   if (!response.ok) {

@@ -6,6 +6,7 @@
   --muted: #52525b;
   --border: #d4d4d8;
   --accent: #0f766e;
+  --alert: #991b1b;
 }
 
 .characters-layout {
@@ -100,13 +101,14 @@ li > a {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-bottom: 0.2rem;
+  margin-bottom: 1.25rem;
   width: 100vw;
 }
 
 /* Toolbar: Search + Page select aligned in one row */
 .search-box {
   flex: 1 1 260px;
+  position: relative;
 }
 
 .search-box input[type='search'] {
@@ -117,6 +119,13 @@ li > a {
   border-radius: 0.5rem;
   font: inherit;
   box-sizing: border-box;
+}
+
+.search-error-message {
+  position: absolute;
+  top: 2.5rem;
+  left: 0;
+  color: var(--alert);
 }
 
 .page-select-group {
@@ -162,13 +171,13 @@ li > a {
 .badge--alive {
   background: #dcfce7;
   border-color: #86efac;
-  color: #166534;
+  color: var(--accent);
 }
 
 .badge--dead {
   background: #fee2e2;
   border-color: #fca5a5;
-  color: #991b1b;
+  color: var(--alert);
 }
 
 .badge--unknown {

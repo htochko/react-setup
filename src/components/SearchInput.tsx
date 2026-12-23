@@ -68,6 +68,7 @@ export const SearchInput = forwardRef<SearchInputHandle, SearchInputProps>(funct
     <input
       type="search"
       value={draft}
+      name="search"
       onChange={(e) => setDraft(e.target.value)}
       placeholder={`Search ${itemsName} (min ${MIN_SEARCH_CHARS} letters)...`}
       aria-label={`Search ${itemsName}`}

@@ -85,3 +85,9 @@
 ### Added
 
 - Basic styles applied
+
+## Updates based on reviewer feedback - 2026-12-23
+
+### Added
+
+- display Not found error if no matched records returned from api
