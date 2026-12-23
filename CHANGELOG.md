@@ -91,3 +91,4 @@
 ### Added
 
 - display Not found error if no matched records returned from api
+- fixed: switching to page 1 on page reload, - now page same as before

@@ -9,7 +9,11 @@ import {
   useLoaderData,
 } from '@tanstack/react-router';
 import { Paginator } from '../../components/Paginator';
-import { SearchInput, type SearchInputHandle } from '../../components/SearchInput';
+import {
+  SearchInput,
+  type SearchInputHandle,
+  MIN_SEARCH_CHARS,
+} from '../../components/SearchInput';
 import { HighlightMatch } from '../../components/HighlightMatch';
 import { Badges } from '../../components/Badges';
 
@@ -39,13 +43,17 @@ export function CharactersPage() {
             initialValue={search ?? ''}
             itemsName="characters"
             onCommitSearch={(nextSearch) => {
+              const pageParam =
+                nextSearch !== undefined && nextSearch?.trim().length >= MIN_SEARCH_CHARS
+                  ? { page: 1 }
+                  : null;
               navigate({
                 to: characterId ? '/characters/$characterId' : '/characters',
                 ...(characterId ? { params: { characterId } } : {}),
                 search: (prev) => ({
                   ...prev,
                   search: nextSearch,
-                  page: 1,
+                  ...pageParam,
                 }),
                 replace: true,
               });

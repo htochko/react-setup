@@ -54,7 +54,10 @@ const rootRoute = createRootRoute({
             to="/characters"
             activeOptions={{ exact: false, includeSearch: false }}
             activeProps={{ className: 'nav-link--active' }}
-            search={{ page: Number(new URLSearchParams(globalThis.location.search).get('page')) }}
+            // Avoid reading globalThis.location.search directly during render; Number(null) is 0
+            search={(prev) => ({
+              page: (prev as { page?: number }).page ?? 1,
+            })}
           >
             Characters
           </Link>

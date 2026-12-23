@@ -1,7 +1,7 @@
 // src/components/SearchInput.tsx
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 
-const MIN_SEARCH_CHARS = 3;
+export const MIN_SEARCH_CHARS = 3;
 const SEARCH_DEBOUNCE_MS = 300;
 
 export type SearchInputHandle = {
