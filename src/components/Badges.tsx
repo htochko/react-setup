@@ -1,4 +1,4 @@
-import type { Character } from '../api/characers';
+import type { Character } from '../api/characters';
 
 export function Badges(props: Partial<Character>) {
   return (

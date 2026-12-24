@@ -11,7 +11,7 @@ import { AboutPage } from './pages/about/AboutPage';
 import { CharacterPage } from './pages/character/CharacterPage';
 import { CharactersPage } from './pages/characters/CharactersPage';
 import { NotFoundPage } from './pages/not-found/NotFoundPage';
-import { fetchCharacters, fetchCharacterById } from './api/characers';
+import { fetchCharacters, fetchCharacterById } from './api/characters';
 
 export interface CharactersSearch {
   page: number;
@@ -30,7 +30,7 @@ export function validateCharactersSearch(raw: Record<string, unknown>): Characte
   return { page, search };
 }
 
-function extractErrorMessage(error: unknown): string {
+export function extractErrorMessage(error: unknown): string {
   if (error instanceof Error) return error.message;
   if (typeof error === 'string') return error;
   if (
