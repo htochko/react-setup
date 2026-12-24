@@ -15,6 +15,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4173;
+const BASE_PATH = '/react-setup/';
 
 // https://playwright.dev/docs/test-configuration
 export default defineConfig({
@@ -24,14 +25,14 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   reporter: 'html',
   use: {
-    baseURL: `http://localhost:${PORT}`,
+    baseURL: `http://localhost:${PORT}${BASE_PATH}`,
     trace: 'on-first-retry',
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   // E2E runs against the production build, matching how the app is graded.
   webServer: {
     command: `pnpm build && pnpm preview --port ${PORT}`,
-    url: `http://localhost:${PORT}`,
+    url: `http://localhost:${PORT}${BASE_PATH}`,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },

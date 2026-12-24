@@ -1,0 +1,196 @@
+/* src/styles/base.css */
+:root {
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --text: #18181b;
+  --muted: #52525b;
+  --border: #d4d4d8;
+  --accent: #0f766e;
+  --alert: #991b1b;
+}
+
+.characters-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .characters-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.paginator,
+nav,
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+ul {
+  background-color: var(--surface);
+  height: 30vh;
+  overflow-y: scroll;
+}
+
+section[data-character_id],
+.paginator-link,
+ul > li > a,
+.paginator-btn,
+nav > a,
+a[aria-label] {
+  min-width: 2.25rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  text-align: center;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+nav > a.paginator-link[aria-current='page'],
+nav > a.nav-link--active,
+.is-selected,
+a.active[aria-label='Close character'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.paginator-btn:disabled,
+.paginator-btn[aria-disabled='true'] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+mark {
+  padding: 0 0.125em;
+  border-radius: 0.2em;
+  background: #fef08a;
+  color: inherit;
+}
+
+ul {
+  list-style-type: none;
+  list-style-position: inside;
+  margin: 0.5em 0;
+  padding: 0;
+  display: block;
+}
+
+ul > li > a {
+  line-height: 1.5em;
+  margin: 0.5em 0;
+  display: flex;
+  flex-wrap: wrap;
+  background-color: var(--bg);
+  justify-content: space-between;
+  text-align: justify;
+}
+
+li > a {
+  width: 100%;
+  display: block;
+}
+
+.characters-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  width: 100vw;
+}
+
+/* Toolbar: Search + Page select aligned in one row */
+.search-box {
+  flex: 1 1 260px;
+  position: relative;
+}
+
+.search-box input[type='search'] {
+  width: 100%;
+  height: 2.5rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.search-error-message {
+  position: absolute;
+  top: 2.5rem;
+  left: 0;
+  color: var(--alert);
+}
+
+.page-select-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.page-select-group select {
+  height: 2.5rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+/* Badges (reusable in list & detail view) */
+.character-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Optional status color hints */
+.badge--alive {
+  background: #dcfce7;
+  border-color: #86efac;
+  color: var(--accent);
+}
+
+.badge--dead {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: var(--alert);
+}
+
+.badge--unknown {
+  background: #f4f4f5;
+  border-color: #d4d4d8;
+  color: #52525b;
+}
+/* character block */
+section[data-character_id] {
+  position: relative;
+}
+a[aria-label='Close character'] {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+}

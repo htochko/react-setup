@@ -1,11 +1,31 @@
+// src/App.test.tsx
 import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
 import { App } from './App';
+import { router } from './router';
 
-// Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
-// Replace / expand with real behavior tests as you build the app (see TASK.md, Feature 8).
 describe('App', () => {
-  it('renders the starting heading', () => {
+  it('renders navigation links', async () => {
     render(<App />);
-    expect(screen.getByRole('heading', { name: /character catalog/iu })).toBeInTheDocument();
+
+    // Router renders asynchronously, so wait with findByRole
+    expect(await screen.findByRole('link', { name: /characters/iu })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: /about/iu })).toBeInTheDocument();
   });
+});
+
+it('redirects from main path to /characters without showing an error screen', async () => {
+  // Set initial URL to the app base path (/)
+  window.history.pushState({}, '', import.meta.env.BASE_URL);
+
+  render(<App />);
+
+  // Wait for async router redirect and CharactersPage heading
+  expect(await screen.findByRole('heading', { name: /character catalog/iu })).toBeInTheDocument();
+
+  // Verify no 404 / error screen is rendered
+  expect(screen.queryByText(/page not found/iu)).not.toBeInTheDocument();
+
+  // Verify the router resolved to /characters
+  expect(router.state.location.pathname).toMatch(/\/characters\/?$/u);
 });
