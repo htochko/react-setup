@@ -6,15 +6,32 @@
  * build it in small, understood steps. Replace this component as you go, and
  * record each decision in CHANGELOG.md.
  */
-export function App() {
+import { useEffect, useState } from 'react';
+import type { JSX } from 'react';
+import productsData from './data/products.json';
+import { CategoryFilter } from './components/CategoryFilter';
+import { CartBadge } from './components/CartBadge';
+import { useShopStore } from './store/shopStore';
+import type { Product } from './types/shop';
+
+// Hydrate the Zustand catalog once and wire the minimal store consumers
+export const App = (): JSX.Element => {
+  const setProducts: (products: readonly Product[]) => void = useShopStore(
+    (state) => state.setProducts,
+  );
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+
+  useEffect((): void => {
+    setProducts(productsData as readonly Product[]);
+  }, [setProducts]);
+
   return (
     <main>
-      <h1>Mini-shop — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <header>
+        <h1>Agile Printables Mini-Shop</h1>
+        <CartBadge />
+      </header>
+      <CategoryFilter selectedCategory={selectedCategory} onSelect={setSelectedCategory} />
     </main>
   );
-}
+};
