@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "title": "Scrum Planning Poker Deck",
+    "price": 12.0,
+    "description": "Printable Fibonacci estimation cards (0, 1/2, 1, 2, 3, 5, 8, 13, 20, 40, 100, ?, coffee) with cut marks.",
+    "category": "scrum ceremonies",
+    "image": "/images/poker.png",
+    "rating": { "rate": 4.8, "count": 142 },
+    "format": "pdf-a4"
+  },
+  {
+    "id": 2,
+    "title": "Retrospective Question Cards",
+    "price": 11.99,
+    "description": "Printable Retrospective question cards (Start/Stop/Continue, 4Ls, Sailboat, Mad/Sad/Glad) with cut marks.",
+    "category": "scrum ceremonies",
+    "image": "/images/retro.png",
+    "rating": { "rate": 4.5, "count": 237 },
+    "format": "pdf-a4"
+  }
+]
