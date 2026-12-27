@@ -27,7 +27,9 @@
     /* custom */
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
-    "noImplicitOverride": true
+    "noImplicitOverride": true,
+
+    "resolveJsonModule": true
   },
   "include": ["src", "vitest.setup.ts", "vite.config.ts"]
 }

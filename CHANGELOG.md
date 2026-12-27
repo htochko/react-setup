@@ -19,3 +19,11 @@
 - **Decision & justification:** Kept Zustand over RTK and postponed full Playwright suite until `dev` renders, while writing unit tests for store/selectors first — avoids flaky E2E runs on a broken mount and keeps feedback loops fast.
 - **Concepts explained:** Vite `base` vs `basePath`, `persist` `partialize` for `localStorage`, immutable `toSorted()` and `<fieldset>`/`<legend>` for `oxc` rules, linter enforcement for explicit types and ≤50-line functions.
 - **Open TODOs:** Inspect console error causing blank screen on `dev`, add Vitest coverage for store/selectors, expand `products.json` to 20 items with valid `public/images/` assets, add smoke E2E test.
+
+## 2026-12-27 — Feature 3
+
+- **Step done:** Shop data added, CartDrawer, ProductGrid added to App.
+- **Decision & justification:** Kept products.json bundled directly into useShopStore with persist scoped strictly to cart via partialize so catalog updates are never shadowed by localStorage.
+  Favored partial Zustand selectors (useShallow / item-level lookups) and synchronous within assertions in unit tests to keep re-renders minimal and avoid flaky async matches.
+- **Concepts explained:** resolveJsonModule & partialize in Zustand. Partial selectors & React.memo (including useShallow, useCallback)
+- **Open TODOs:** Wire and verify the final App.tsx integration for Feature 3 (category filtering, handleAddToCart, quantity updates, removal, and empty-state rendering), add smoke E2E test.

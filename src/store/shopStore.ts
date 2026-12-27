@@ -1,5 +1,6 @@
 // src/store/shopStore.ts
 import { create } from 'zustand';
+import productsData from '../data/products.json';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import type { StateCreator, StoreMutatorIdentifier } from 'zustand';
 import type { CartItem, Product } from '../types/shop';
@@ -13,6 +14,8 @@ export interface ShopState {
   updateQuantity: (productId: number, quantity: number) => void;
   clearCart: () => void;
 }
+
+const initialProducts: readonly Product[] = productsData as readonly Product[];
 
 type PersistedShopState = Pick<ShopState, 'cart'>;
 
@@ -28,7 +31,7 @@ const createShopState: StateCreator<
   ShopState
 > = persist(
   (set): ShopState => ({
-    products: [],
+    products: initialProducts,
     cart: [],
     setProducts: (products: readonly Product[]): void => {
       set({ products });
