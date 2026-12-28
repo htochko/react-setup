@@ -56,3 +56,28 @@
 ### Docs
 
 - Added Context-vs-store state architecture rationale in `README.md`.
+
+## 2026-12-28 — Feature 7: Cart persistence
+
+### Added
+
+- Unit test in `src/store/shopStore.test.ts` verifying safe fallback to an empty cart when persisted `localStorage` JSON is corrupted or truncated.
+- Confirmed E2E persistence check in `e2e/cart-summary.spec.ts` across page reloads.
+
+### Fixed
+
+- Ensured cart hydration from `localStorage` handles invalid JSON gracefully without crashing the app.
+
+### **Open TODOs:**
+
+- styles, check why deploy.yml doesn't work
+
+## 2026-12-28 — Feature 8: Unit tests
+
+### Added
+
+- Comprehensive Vitest + React Testing Library test suite covering `shopStore` (actions, persistence, resilience to corrupted `localStorage` JSON), selectors, UI components, `CartUiContext`, and `ThemeContext` (including `prefers-color-scheme` fallback and `localStorage` sync).
+
+### Coverage
+
+- Overall v8 coverage: **97.26%** Stmts / **93.75%** Branch / **98.5%** Funcs / **96.99%** Lines.
