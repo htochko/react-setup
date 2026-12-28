@@ -15,13 +15,24 @@ export interface ShopState {
   clearCart: () => void;
 }
 
-const initialProducts: readonly Product[] = productsData as readonly Product[];
+function loadInitialProducts(): readonly Product[] {
+  try {
+    if (!Array.isArray(productsData)) {
+      return [];
+    }
+    return productsData as readonly Product[];
+  } catch {
+    return [];
+  }
+}
+
+const initialProducts: readonly Product[] = loadInitialProducts();
 
 type PersistedShopState = Pick<ShopState, 'cart'>;
 
 type ShopPersist = [['zustand/persist', PersistedShopState]];
 
-const CART_STORAGE_KEY: string = 'agile_mini_shop_cart_v1';
+export const CART_STORAGE_KEY: string = 'agile_mini_shop_cart_v1';
 
 // Keep cart mutations immutable so Zustand subscribers stay predictable
 const createShopState: StateCreator<

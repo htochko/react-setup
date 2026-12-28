@@ -1,7 +1,7 @@
 // src/store/shopStore.branches.test.ts
 import { beforeEach, describe, expect, it } from 'vitest';
 import { selectCartCount, selectCartTotal } from './shopSelectors';
-import { useShopStore } from './shopStore';
+import { useShopStore, CART_STORAGE_KEY } from './shopStore';
 import type { Product } from '../types/shop';
 
 const pokerDeck: Product = {
@@ -62,6 +62,29 @@ describe('shopStore cart mutations', (): void => {
     expect(useShopStore.getState().cart).toHaveLength(1);
 
     clearCart();
+    expect(useShopStore.getState().cart).toEqual([]);
+  });
+});
+
+describe('shopStore resilience to corrupted data', () => {
+  afterEach(() => {
+    vi.resetModules();
+    vi.unstubAllGlobals();
+    window.localStorage.clear();
+  });
+
+  it('does not crash when localStorage cart contains invalid JSON', () => {
+    window.localStorage.setItem(CART_STORAGE_KEY, '{broken-json');
+
+    expect(useShopStore.getState().cart).toEqual([]);
+  });
+
+  it('falls back to empty cart when persisted JSON is truncated', () => {
+    const validCart = JSON.stringify([{ id: 1, title: 'Deck', price: 12, qty: 1 }]);
+    const corruptedCart = validCart.slice(0, 3);
+
+    window.localStorage.setItem('mini-shop-cart', corruptedCart);
+    vi.resetModules();
     expect(useShopStore.getState().cart).toEqual([]);
   });
 });
