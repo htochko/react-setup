@@ -14,8 +14,9 @@ import type { Product } from './types/shop';
 import { selectProducts } from './store/shopSelectors';
 import { CartUiProvider } from './context/CartUiContext';
 import { CartSummaryFlyout } from './components/CartSummaryFlyout';
+import { ThemeProvider } from './context/ThemeContext';
+import { ThemeToggle } from './components/ThemeToggle';
 
-// Hydrate the Zustand catalog once and wire the minimal store consumers
 export const App = (): JSX.Element => {
   const products: readonly Product[] = useShopStore(selectProducts);
   const addToCart = useShopStore((state) => state.addToCart);
@@ -29,20 +30,22 @@ export const App = (): JSX.Element => {
   );
 
   return (
-    <CartUiProvider>
-      <main>
-        <header>
-          <h1>Agile Printables Mini-Shop</h1>
-
-          <CategoryFilter selectedCategory={selectedCategory} onSelect={setSelectedCategory} />
-        </header>
-        <ProductGrid
-          products={products}
-          selectedCategory={selectedCategory}
-          onAddToCart={handleAddToCart}
-        />
-      </main>
-      <CartSummaryFlyout />
-    </CartUiProvider>
+    <ThemeProvider>
+      <CartUiProvider>
+        <main>
+          <header>
+            <h1>Agile Printables Mini-Shop</h1>
+            <CategoryFilter selectedCategory={selectedCategory} onSelect={setSelectedCategory} />
+            <ThemeToggle />
+          </header>
+          <ProductGrid
+            products={products}
+            selectedCategory={selectedCategory}
+            onAddToCart={handleAddToCart}
+          />
+        </main>
+        <CartSummaryFlyout />
+      </CartUiProvider>
+    </ThemeProvider>
   );
 };

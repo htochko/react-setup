@@ -1,0 +1,69 @@
+:root,
+:root[data-theme='light'] {
+  --bg: #eaf1f7;
+  --surface: #f9fbff;
+  --surface-muted: #dcdfef;
+  --text: #1f1c22;
+  --muted: #595766;
+  --border: #bebdd5;
+  --accent: #302bb8;
+  --accent-text: #f9f9ff;
+  --backdrop: rgba(31, 28, 34, 0.45);
+}
+
+:root[data-theme='dark'] {
+  --bg: #121015;
+  --surface: #1d1921;
+  --surface-muted: #24212c;
+  --text: #ebe4f4;
+  --muted: #b0a1b7;
+  --border: #3f3546;
+  --accent: #b44fe0;
+  --accent-text: #131015;
+  --backdrop: rgba(0, 0, 0, 0.65);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+header,
+main,
+aside {
+  background-color: var(--surface);
+  border-color: var(--border);
+}
+
+button {
+  background-color: var(--surface-muted);
+  color: var(--text);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+button[aria-pressed='true'] {
+  background-color: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+dialog {
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  max-width: min(32rem, calc(100vw - 2rem));
+  width: 100%;
+}
+
+dialog::backdrop {
+  background: var(--backdrop);
+}

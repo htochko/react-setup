@@ -27,3 +27,26 @@
   Favored partial Zustand selectors (useShallow / item-level lookups) and synchronous within assertions in unit tests to keep re-renders minimal and avoid flaky async matches.
 - **Concepts explained:** resolveJsonModule & partialize in Zustand. Partial selectors & React.memo (including useShallow, useCallback)
 - **Open TODOs:** Wire and verify the final App.tsx integration for Feature 3 (category filtering, handleAddToCart, quantity updates, removal, and empty-state rendering), add smoke E2E test.
+
+## 2026-12-28 — Feature 4
+
+### Added
+
+- `CartUiContext` (`src/context/CartUiContext.tsx`) for ephemeral cart flyout state (`isCartOpen`, `openCart`, `closeCart`, `toggleCart`) without polluting the persisted domain `shopStore`.
+- `CartSummaryFlyout` (`src/components/CartSummaryFlyout.tsx`) with a native modal `<dialog>` (`useRef`, `showModal()`, `close()`, `onCancel`), integrated `<CartBadge />`, and live cart total summary.
+- Unit and hook tests in `src/context/CartUiContext.test.tsx` and `src/components/CartSummaryFlyout.test.tsx`, plus `HTMLDialogElement.prototype.showModal` / `close` mocks in `src/setupTests.ts` wired into Vitest.
+- Playwright end-to-end test in `e2e/cart-summary.spec.ts` covering adding items, opening/closing the native `<dialog>`, and persisting summary state across reloads.
+
+### Changed
+
+- Integrated `<CartSummaryFlyout />` into `src/App.tsx` in place of standalone `<CartDrawer />` / `<CartBadge />` mounts so summary state persists across navigation outside route content.
+- Adjusted `CartSummaryFlyout` styling to inline `position: sticky` / `bottom` layout without extra CSS files or UI component libraries, and removed backdrop `onClick` on `<dialog>` to satisfy `oxc(jsx-a11y/click-events-have-key-events)`.
+- Extracted helper functions in test and setup files (`wrapper`, `showModalMock`, `closeDialogMock`) to outer scope to satisfy Oxlint rules.
+
+## 2026-12-28 — Feature 5
+
+### Added
+
+- ThemeCotext, Toggle button which uses useTheme (calls useContext), so chosen theme are kept in local Storage
+- base.css that keeps theme variabless
+- Unit, e2e tests
