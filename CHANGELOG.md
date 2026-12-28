@@ -50,3 +50,9 @@
 - ThemeCotext, Toggle button which uses useTheme (calls useContext), so chosen theme are kept in local Storage
 - base.css that keeps theme variabless
 - Unit, e2e tests
+
+## 2026-12-28 — Feature 6
+
+### Docs
+
+- Added Context-vs-store state architecture rationale in `README.md`.

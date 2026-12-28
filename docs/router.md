@@ -66,3 +66,9 @@ Students are encouraged to explore the following resources:
 2. [How to use React Router v7 in React apps](https://blog.logrocket.com/react-router-v7-guide/)
 
 By the end of this module, students will have a comprehensive understanding of routing in React applications using React Router. They will be equipped with the skills to create sophisticated and user-friendly SPAs that simulate multi-page navigation seamlessly.
+
+## State Architecture: Context vs. Store
+
+- **Theme (`ThemeContext` via Context API):** Low-frequency, app-wide appearance state (`light` / `dark`) synced to `document.documentElement.dataset.theme` and `localStorage` (`mini-shop-theme`). It rarely changes, has no derived mutations or multi-slice transactions, and does not justify external store boilerplate.
+- **Cart & Catalog (`shopStore`):** Domain state with structured mutations (add, remove, quantity updates, totals, category filtering, persisted cart items) shared across routes and selectors. Keeping it in the store isolates business logic and avoids re-rendering unrelated subtrees on every cart update.
+- **Ephemeral Cart UI (`CartUiContext`):** Short-lived flyout open/close state kept separate from `shopStore` so UI visibility never pollutes persisted domain data.
