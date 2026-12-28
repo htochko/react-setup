@@ -8,12 +8,12 @@
  */
 import { useState, useCallback, type JSX } from 'react';
 import { CategoryFilter } from './components/CategoryFilter';
-import { CartBadge } from './components/CartBadge';
 import { ProductGrid } from './components/ProductGrid';
-import { CartDrawer } from './components/CartDrawer';
 import { useShopStore } from './store/shopStore';
 import type { Product } from './types/shop';
 import { selectProducts } from './store/shopSelectors';
+import { CartUiProvider } from './context/CartUiContext';
+import { CartSummaryFlyout } from './components/CartSummaryFlyout';
 
 // Hydrate the Zustand catalog once and wire the minimal store consumers
 export const App = (): JSX.Element => {
@@ -29,18 +29,20 @@ export const App = (): JSX.Element => {
   );
 
   return (
-    <main>
-      <header>
-        <h1>Agile Printables Mini-Shop</h1>
-        <CategoryFilter selectedCategory={selectedCategory} onSelect={setSelectedCategory} />
-        <CartBadge />
-      </header>
-      <ProductGrid
-        products={products}
-        selectedCategory={selectedCategory}
-        onAddToCart={handleAddToCart}
-      />
-      <CartDrawer />
-    </main>
+    <CartUiProvider>
+      <main>
+        <header>
+          <h1>Agile Printables Mini-Shop</h1>
+
+          <CategoryFilter selectedCategory={selectedCategory} onSelect={setSelectedCategory} />
+        </header>
+        <ProductGrid
+          products={products}
+          selectedCategory={selectedCategory}
+          onAddToCart={handleAddToCart}
+        />
+      </main>
+      <CartSummaryFlyout />
+    </CartUiProvider>
   );
 };

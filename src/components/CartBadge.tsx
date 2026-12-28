@@ -10,8 +10,8 @@ export const CartBadge = (): JSX.Element => {
 
   return (
     <div data-testid="cart-badge">
-      <span>Items: {count}</span>
-      <span>Total: €{total.toFixed(2)}</span>
+      <span data-testid="summary-count">Items: {count}</span>
+      <span data-testid="summary-total">Total: €{total.toFixed(2)}</span>
     </div>
   );
 };
