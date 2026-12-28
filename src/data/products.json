@@ -1,0 +1,202 @@
+[
+  {
+    "id": 1,
+    "title": "Scrum Planning Poker Deck",
+    "price": 12.0,
+    "description": "Printable Fibonacci estimation cards (0, 1/2, 1, 2, 3, 5, 8, 13, 20, 40, 100, ?, coffee) with cut marks.",
+    "category": "scrum ceremonies",
+    "image": "/images/poker.png",
+    "rating": { "rate": 4.8, "count": 142 },
+    "format": "pdf-a4"
+  },
+  {
+    "id": 2,
+    "title": "Retrospective Question Cards",
+    "price": 11.99,
+    "description": "Printable Retrospective question cards (Start/Stop/Continue, 4Ls, Sailboat, Mad/Sad/Glad) with cut marks.",
+    "category": "scrum ceremonies",
+    "image": "/images/retro.png",
+    "rating": { "rate": 4.5, "count": 237 },
+    "format": "pdf-a4"
+  },
+  {
+    "id": 3,
+    "title": "Daily Stand-up Prompt Cards",
+    "price": 7.5,
+    "description": "Printable prompt deck focused on sprint blockers, dependencies, and daily commitments.",
+    "category": "scrum ceremonies",
+    "image": "/images/standup.png",
+    "rating": { "rate": 4.6, "count": 88 },
+    "format": "pdf-a4"
+  },
+  {
+    "id": 4,
+    "title": "Definition of Done Poster",
+    "price": 9.0,
+    "description": "High-contrast A3/A4 wall poster covering QA, accessibility, docs, and release checks.",
+    "category": "scrum ceremonies",
+    "image": "/images/dod-poster.png",
+    "rating": { "rate": 4.7, "count": 64 },
+    "format": "svg-pack"
+  },
+  {
+    "id": 5,
+    "title": "Sprint Goal Canvas",
+    "price": 6.5,
+    "description": "Printable planning sheet for sprint objective, scope guardrails, and demo criteria.",
+    "category": "scrum ceremonies",
+    "image": "/images/sprint-goal.png",
+    "rating": { "rate": 4.4, "count": 51 },
+    "format": "pdf-a4"
+  },
+  {
+    "id": 6,
+    "title": "Sprint Backlog Board Cards",
+    "price": 9.5,
+    "description": "Printable To Do, In Progress, Review, and Done task cards with priority markers.",
+    "category": "scrum ceremonies",
+    "image": "/images/sprint-backlog.png",
+    "rating": { "rate": 4.6, "count": 97 },
+    "format": "pdf-a4"
+  },
+  {
+    "id": 7,
+    "title": "Product Backlog Refinement Checklist",
+    "price": 5.5,
+    "description": "Printable INVEST criteria and story-splitting prompt sheet for refinement sessions.",
+    "category": "product backlog",
+    "image": "/images/refinement-checklist.png",
+    "rating": { "rate": 4.5, "count": 43 },
+    "format": "pdf-a4"
+  },
+  {
+    "id": 8,
+    "title": "User Story Mapping Kit",
+    "price": 14.0,
+    "description": "Modular backbone, release slice headers, and walking-skeleton templates for wall mapping.",
+    "category": "product backlog",
+    "image": "/images/story-mapping.png",
+    "rating": { "rate": 4.9, "count": 176 },
+    "format": "print-bundle"
+  },
+  {
+    "id": 9,
+    "title": "MoSCoW Prioritization Matrix",
+    "price": 6.0,
+    "description": "Printable quadrant sheets and vote tokens for Must, Should, Could, and Won't scoping.",
+    "category": "product backlog",
+    "image": "/images/moscow-matrix.png",
+    "rating": { "rate": 4.3, "count": 38 },
+    "format": "pdf-a4"
+  },
+  {
+    "id": 10,
+    "title": "Acceptance Criteria Card Deck",
+    "price": 8.0,
+    "description": "Given/When/Then cue cards and edge-case reminders for QA and product alignment.",
+    "category": "product backlog",
+    "image": "/images/acceptance-criteria.png",
+    "rating": { "rate": 4.7, "count": 72 },
+    "format": "svg-pack"
+  },
+  {
+    "id": 11,
+    "title": "Agile Working Agreement Poster",
+    "price": 8.5,
+    "description": "A3/A4 team norms poster covering code review SLAs, focus hours, and escalation paths.",
+    "category": "team culture",
+    "image": "/images/working-agreement.png",
+    "rating": { "rate": 4.6, "count": 59 },
+    "format": "svg-pack"
+  },
+  {
+    "id": 12,
+    "title": "Team Health Check Radar Sheets",
+    "price": 7.0,
+    "description": "Printable Spotify-style health check templates with green/amber/red voting stickers.",
+    "category": "team culture",
+    "image": "/images/health-check.png",
+    "rating": { "rate": 4.8, "count": 114 },
+    "format": "pdf-a4"
+  },
+  {
+    "id": 13,
+    "title": "Kudos & Appreciation Cards",
+    "price": 9.99,
+    "description": "Tear-and-share recognition cards for peer shout-outs after sprint demos and releases.",
+    "category": "team culture",
+    "image": "/images/kudos-cards.png",
+    "rating": { "rate": 4.9, "count": 205 },
+    "format": "print-bundle"
+  },
+  {
+    "id": 14,
+    "title": "RACI Responsibility Matrix Template",
+    "price": 6.5,
+    "description": "Printable cross-functional ownership grid for onboarding and release handoffs.",
+    "category": "team culture",
+    "image": "/images/raci-matrix.png",
+    "rating": { "rate": 4.2, "count": 29 },
+    "format": "pdf-a4"
+  },
+  {
+    "id": 15,
+    "title": "Release Readiness Checklist",
+    "price": 7.5,
+    "description": "Printable go/no-go sheet for migrations, feature flags, rollback plans, and smoke checks.",
+    "category": "delivery metrics",
+    "image": "/images/release-checklist.png",
+    "rating": { "rate": 4.7, "count": 83 },
+    "format": "pdf-a4"
+  },
+  {
+    "id": 16,
+    "title": "Cumulative Flow Diagram Guide",
+    "price": 8.5,
+    "description": "Reference poster and grid sheets for spotting WIP bottlenecks and queue buildup.",
+    "category": "delivery metrics",
+    "image": "/images/cfd-guide.png",
+    "rating": { "rate": 4.4, "count": 47 },
+    "format": "svg-pack"
+  },
+  {
+    "id": 17,
+    "title": "Cycle Time & WIP Limit Cards",
+    "price": 6.99,
+    "description": "Desk reminders and column WIP badges for Kanban boards and engineering walls.",
+    "category": "delivery metrics",
+    "image": "/images/wip-limits.png",
+    "rating": { "rate": 4.5, "count": 61 },
+    "format": "pdf-a4"
+  },
+  {
+    "id": 18,
+    "title": "Incident Postmortem Worksheet",
+    "price": 8.0,
+    "description": "Blameless timeline, contributing-factors canvas, and action-item tracker sheets.",
+    "category": "delivery metrics",
+    "image": "/images/postmortem-sheet.png",
+    "rating": { "rate": 4.8, "count": 92 },
+    "format": "pdf-a4"
+  },
+  {
+    "id": 19,
+    "title": "Sprint Review Feedback Pads",
+    "price": 7.25,
+    "description": "Stakeholder demo sheets for capturing questions, assumptions, and follow-up tickets.",
+    "category": "scrum ceremonies",
+    "image": "/images/review-feedback.png",
+    "rating": { "rate": 4.3, "count": 34 },
+    "format": "pdf-a4"
+  },
+  {
+    "id": 20,
+    "title": "Agile Facilitator Complete Bundle",
+    "price": 29.0,
+    "description": "Full printable pack combining ceremony decks, posters, canvases, and facilitation cues.",
+    "category": "delivery metrics",
+    "image": "/images/facilitator-bundle.png",
+    "rating": { "rate": 4.9, "count": 310 },
+    "format": "print-bundle"
+  }
+]

@@ -6,15 +6,46 @@
  * build it in small, understood steps. Replace this component as you go, and
  * record each decision in CHANGELOG.md.
  */
-export function App() {
-  return (
-    <main>
-      <h1>Mini-shop — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+import { useState, useCallback, type JSX } from 'react';
+import { CategoryFilter } from './components/CategoryFilter';
+import { ProductGrid } from './components/ProductGrid';
+import { useShopStore } from './store/shopStore';
+import type { Product } from './types/shop';
+import { selectProducts } from './store/shopSelectors';
+import { CartUiProvider } from './context/CartUiContext';
+import { CartSummaryFlyout } from './components/CartSummaryFlyout';
+import { ThemeProvider } from './context/ThemeContext';
+import { ThemeToggle } from './components/ThemeToggle';
+
+export const App = (): JSX.Element => {
+  const products: readonly Product[] = useShopStore(selectProducts);
+  const addToCart = useShopStore((state) => state.addToCart);
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+
+  const handleAddToCart = useCallback(
+    (product: Product): void => {
+      addToCart(product);
+    },
+    [addToCart],
   );
-}
+
+  return (
+    <ThemeProvider>
+      <CartUiProvider>
+        <main>
+          <header>
+            <h1>Agile Printables Mini-Shop</h1>
+            <CategoryFilter selectedCategory={selectedCategory} onSelect={setSelectedCategory} />
+            <ThemeToggle />
+          </header>
+          <ProductGrid
+            products={products}
+            selectedCategory={selectedCategory}
+            onAddToCart={handleAddToCart}
+          />
+        </main>
+        <CartSummaryFlyout />
+      </CartUiProvider>
+    </ThemeProvider>
+  );
+};
