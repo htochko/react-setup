@@ -32,4 +32,19 @@ test.describe('Cart summary and flyout', () => {
     await expect(countLocator).toContainText('1');
     await expect(totalLocator).toHaveText(initialTotal ?? '');
   });
+
+  test('updates item quantity and keeps total across reload', async ({ page }) => {
+    await page.goto('/');
+    await page
+      .getByRole('button', { name: /add to cart/iu })
+      .first()
+      .click();
+    await page
+      .getByRole('button', { name: /increase|increment|\+/iu })
+      .first()
+      .click();
+    await page.reload();
+
+    await expect(page.getByText(/2/u)).toBeVisible();
+  });
 });

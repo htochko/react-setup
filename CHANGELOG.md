@@ -81,3 +81,10 @@
 ### Coverage
 
 - Overall v8 coverage: **97.26%** Stmts / **93.75%** Branch / **98.5%** Funcs / **96.99%** Lines.
+
+### 2026-12-28 — Feature 9: End-to-end tests (Playwright)
+
+#### Added
+
+- Playwright E2E specs in `e2e/` covering add to cart, quantity updates, cart persistence across reloads/navigation, and theme toggle persistence.
+- Verified headless execution against the production build (`pnpm build && pnpm preview`).
